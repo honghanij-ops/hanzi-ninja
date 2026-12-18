@@ -1,120 +1,51 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c141d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hanzi Ninja"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<title>HANZI NINJA — Đấu trí tiếng Trung</title>
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hanzi Ninja • Sơ cấp</title><link rel=manifest href=manifest.webmanifest><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon href=icon-192.png><meta name=theme-color content="#091633">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap');
-:root{--gold:#f3bd55;--orange:#f07835;--ink:#101821;--panel:#172431;--muted:#a9b5c0;--line:#344554;--green:#61d49a}
-*{box-sizing:border-box}body{margin:0;background:#0c141d;color:#f7f3e9;font-family:'Be Vietnam Pro',sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0}.shell{max-width:1180px;margin:auto;padding:22px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ffda79,#d96b2d);display:grid;place-items:center;color:#1b1b1b;font-size:27px;font-weight:900;box-shadow:0 8px 24px #d96b2d44}.brand h1{font-size:21px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);letter-spacing:1px}.stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#1b2a38;border:1px solid var(--line);padding:9px 13px;border-radius:99px;font-size:13px}.pill b{color:var(--gold)}
-.hero{border:1px solid #465462;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#1c2d37ee,#101b25ee),radial-gradient(circle at 80% 20%,#46614d,transparent 40%);position:relative;min-height:260px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.hero:before{content:"竹";position:absolute;right:28%;top:-60px;font-family:'Noto Sans SC';font-size:290px;color:#d7e5d022;pointer-events:none}.hero-copy{position:relative;z-index:1;max-width:600px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:12px}.hero h2{font-size:clamp(27px,5vw,48px);line-height:1.1;margin:10px 0}.hero p{color:#c2ccd2;line-height:1.7;margin:0 0 18px}.hero-art{font-size:100px;filter:drop-shadow(0 15px 15px #0008);position:relative;z-index:1;margin-right:5%}.primary{background:linear-gradient(100deg,#ffd36a,#ef8b35);color:#1b2023;padding:13px 22px;border-radius:12px;font-weight:900;box-shadow:0 6px 18px #ef8b3533}.secondary{background:#243544;color:#f7f3e9;padding:12px 17px;border-radius:11px;border:1px solid #45596a;font-weight:700}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;margin-top:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px}.panel h3{margin:0 0 14px;font-size:17px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mode{background:#203140;border:1px solid #3b5060;border-radius:15px;padding:16px;text-align:left;color:#fff;transition:.15s}.mode:hover{transform:translateY(-2px);border-color:var(--gold)}.mode .ico{font-size:28px}.mode strong{display:block;margin:8px 0 4px}.mode span{font-size:12px;color:#b7c2cb}.progress{height:9px;background:#0e1821;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4c65e,#ee813a);border-radius:99px}.lesson-list{display:grid;gap:9px}.lesson{display:flex;justify-content:space-between;align-items:center;background:#203140;border-radius:12px;padding:12px 14px}.lesson b{font-family:'Noto Sans SC';font-size:19px}.lesson small{color:var(--muted)}.section{display:none;margin-top:18px}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:22px}.question{font-size:clamp(25px,5vw,38px);font-family:'Noto Sans SC';text-align:center;margin:24px 0 8px}.pinyin{text-align:center;color:var(--gold);font-size:18px}.meaning{text-align:center;color:#b8c4cc;margin:8px 0 20px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.answer{background:#223544;color:#fff;padding:15px;border:1px solid #405767;border-radius:12px;text-align:left;font-weight:700}.answer:hover{border-color:var(--gold)}.answer.correct{background:#174b3a;border-color:#61d49a}.answer.wrong{background:#542d2b;border-color:#e77b68}.feedback{min-height:28px;text-align:center;margin:15px;color:var(--gold);font-weight:700}.barline{height:13px;background:#0b151d;border-radius:99px;overflow:hidden;margin:10px 0}.barline i{height:100%;display:block;background:linear-gradient(90deg,#ef8a45,#f4c65e);width:100%;transition:width .25s}.boss{font-size:72px;text-align:center}.bossname{text-align:center;color:#f1bd5b;font-weight:900}.battle-stats{display:flex;justify-content:space-around;gap:10px;margin:16px 0}.battle-stats div{text-align:center;color:#aebbc4;font-size:12px}.battle-stats b{display:block;color:white;font-size:20px}.characters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.char{background:#203140;border:1px solid #405464;border-radius:14px;padding:14px;text-align:center}.char.selected{border:2px solid var(--gold);background:#3b3428}.char .avatar{font-size:42px}.char b{display:block;margin:6px}.char small{color:#aebbc4}.toast{color:var(--green);font-size:13px;margin-top:10px}.foot{text-align:center;color:#73818d;font-size:11px;margin:24px 0 8px}
-@media(max-width:760px){.shell{padding:14px}.layout{grid-template-columns:1fr}.hero{padding:22px;min-height:220px}.hero-art{font-size:72px;margin:0}.stats{justify-content:flex-end}.top{align-items:flex-start}.brand h1{font-size:17px}.characters{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.hero-art{display:none}.modes{grid-template-columns:1fr 1fr}.panel{padding:15px}.answers{grid-template-columns:1fr}}
-
-/* HANZI NINJA 0.2 — mobile-first polish */
-html{background:#0c141d;scroll-behavior:smooth}
-body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.homeContent{display:block}
-.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#101b25f5;border-top:1px solid #344554;backdrop-filter:blur(14px)}
-.nav-btn{background:transparent;color:#9eabb5;border-radius:12px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700}
-.nav-btn .nav-ico{font-size:20px;line-height:1.1}
-.nav-btn.active{background:#293644;color:#ffd36a}
-.section{scroll-margin-top:10px}
-@media(max-width:600px){
- .shell{padding:13px 13px 24px;max-width:520px}
- .top{margin-bottom:13px;align-items:center;gap:7px}
- .brand{gap:8px}.mark{width:39px;height:39px;border-radius:12px;font-size:22px}
- .brand h1{font-size:14px;letter-spacing:1.2px}.brand small{font-size:8px;letter-spacing:.4px}
- .stats{gap:4px}.pill{font-size:10px;padding:6px 7px;border-radius:9px}
- .hero{min-height:190px;padding:19px 17px;border-radius:19px}
- .hero:before{font-size:175px;right:5%;top:-18px}
- .hero-copy{max-width:100%}.eyebrow{font-size:9px;letter-spacing:1.2px}
- .hero h2{font-size:30px;margin:9px 0}.hero p{font-size:12px;line-height:1.55;margin-bottom:14px;max-width:310px}
- .hero-art{display:block;font-size:63px;position:absolute;right:12px;bottom:15px;opacity:.95}
- .hero .primary{position:relative;z-index:2;padding:12px 15px;font-size:12px}
- .layout{grid-template-columns:1fr;gap:12px;margin-top:13px}
- .panel{padding:15px;border-radius:17px}.panel h3{font-size:15px;margin-bottom:11px}
- .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .mode{padding:12px 10px;min-height:112px;border-radius:13px}
- .mode .ico{font-size:25px}.mode strong{font-size:12px;margin:6px 0 3px}.mode span{font-size:10px;line-height:1.4}
- .lesson{padding:10px 11px}.lesson b{font-size:17px}.lesson small,.lesson span{font-size:10px}
- .section{margin-top:13px}.section-head{align-items:flex-start;margin-bottom:12px}
- .section-head h2{font-size:17px;line-height:1.3}
- .section-head .secondary{font-size:11px;padding:9px 10px;white-space:nowrap}
- .question{font-size:48px;margin:24px 0 5px;line-height:1.3}
- .pinyin{font-size:17px}.meaning{font-size:13px;margin:8px 0 17px}
- #learn > div[style*="display:flex"]{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
- #learn > div[style*="display:flex"] button{min-height:48px;padding:10px 8px;font-size:12px}
- #learn > div[style*="display:flex"] button:last-child{grid-column:1/-1}
- .answers{grid-template-columns:1fr;gap:8px}
- .answer{min-height:54px;padding:14px;border-radius:13px;font-size:14px;text-align:center}
- .feedback{font-size:13px;line-height:1.5;margin:12px 3px}
- .boss{font-size:62px}.bossname{font-size:13px}
- .battle-stats{margin:12px 0}.battle-stats div{font-size:10px}.battle-stats b{font-size:18px}
- .barline{height:11px}
- .characters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .char{padding:12px 7px}.char .avatar{font-size:36px}.char b{font-size:12px}.char small{font-size:10px}
- .foot{font-size:9px;margin:17px 0}
-}
-@media(min-width:601px){.bottom-nav{display:none}body{padding-bottom:0}}
-
+*{box-sizing:border-box}body{background:#091633;color:#f5f8ff;margin:auto;max-width:520px;font:16px/1.5 system-ui;padding:calc(16px + env(safe-area-inset-top)) 17px calc(104px + env(safe-area-inset-bottom))}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:19px;font-size:14px;letter-spacing:1px}img{width:42px;border-radius:12px}header b{margin-right:auto}small,p{color:#bacbef}small{font-size:13px}h1,h2,p{margin:7px 0 13px}h1{font-size:25px}h2{font-size:19px}button,section{background:#12264c;border:1px solid #27406b;color:inherit;border-radius:17px;padding:15px;margin:5px 0;width:100%}button{font:600 16px system-ui;min-height:48px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}.cta{background:#ffca5a;color:#14203d;border:none}.good,.active{color:#70f6cd;border-color:#50cdb0}.bad{color:#ffb7bb;border-color:#fd758c}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);background:#0d1e40;padding:6px 8px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #294272}nav button{font-size:13px;padding:6px;background:none;border-color:transparent;color:#b8c9e7}nav b{display:block;font-size:18px}.hero{background:#102c6b url(icon-512.png) no-repeat right center;background-size:39% auto;padding:20px 12px;background-blend-mode:lighten}.hero h1{max-width:65%}.bar{background:#071632;border-radius:8px;overflow:hidden;height:8px;margin:10px 0}.bar i{display:block;height:100%;background:#59e1cb}.tile{text-align:left;display:flex;gap:12px;align-items:center}.num{color:#9dc7ff;background:#203e75;padding:10px;border-radius:12px}.tile small{margin-left:auto}.center{text-align:center}.han{font:bold clamp(42px,14vw,68px) system-ui;margin:14px 0}.pin{color:#ffcf6f;font-size:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid button{padding:12px 6px;margin:0}.hit{animation:hit .35s}@keyframes hit{50%{transform:translateX(-9px);filter:brightness(2)}}.fight img{width:60px}.fight>div{flex:1}.fight .enemy i{background:#ff8390}#alertMsg{color:#ffcc73}
 </style>
-</head>
-<body><main class="shell">
-<header class="top"><div class="brand"><div class="mark">忍</div><div><h1>HANZI NINJA</h1><small>汉字忍者 · ĐẤU TRÍ TIẾNG TRUNG</small></div></div><div class="stats"><div class="pill">⚡ Cấp <b id="level">1</b></div><div class="pill">⭐ EXP <b id="xp">0</b></div><div class="pill">🔥 Chuỗi <b id="streak">0</b></div></div></header>
-<section class="hero homeContent" id="homeHero"><div class="hero-copy"><div class="eyebrow">HÀNH TRÌNH HSK · KHỞI ĐẦU TỪ SỐ 0</div><h2>Rèn chữ Hán.<br>Thức tỉnh Ninja.</h2><p>Học từ vựng tiếng Trung qua nhiệm vụ, thử thách và trận chiến. Mỗi câu trả lời đúng là một bước tiến trên con đường chinh phục HSK.</p><button class="primary" onclick="show('learn')">BẮT ĐẦU HỌC →</button></div><div class="hero-art">🥷🏻</div></section>
-<div class="layout homeContent" id="homeLayout"><section class="panel"><h3>⚔️ Chọn chế độ</h3><div class="modes">
-<button class="mode" onclick="show('learn')"><div class="ico">📚</div><strong>Học từ vựng</strong><span>Chữ Hán · Pinyin · Nghĩa Việt</span></button>
-<button class="mode" onclick="show('quiz')"><div class="ico">🎯</div><strong>Trắc nghiệm</strong><span>Kiểm tra phản xạ từ vựng</span></button>
-<button class="mode" onclick="startBoss()"><div class="ico">🐲</div><strong>Đánh Boss</strong><span>Trả lời đúng để tấn công</span></button>
-<button class="mode" onclick="show('characters')"><div class="ico">🥷</div><strong>Ninja của tôi</strong><span>Chọn nhân vật đồng hành</span></button>
-</div><div style="margin-top:22px"><h3>🏮 Tiến độ HSK 1</h3><div class="muted"><span id="learned">0</span>/20 từ đã học trong bộ khởi đầu</div><div class="progress"><i id="progress"></i></div><div class="muted">Hoàn thành bài học và thử thách để nhận EXP.</div></div></section>
-<aside class="panel"><h3>📜 Nhiệm vụ hôm nay</h3><div class="lesson-list"><div class="lesson"><div><b>你好</b><br><small>Chào bạn · nǐ hǎo</small></div><span>＋10 EXP</span></div><div class="lesson"><div><b>谢谢</b><br><small>Cảm ơn · xièxie</small></div><span>＋10 EXP</span></div><div class="lesson"><div><b>再见</b><br><small>Tạm biệt · zàijiàn</small></div><span>＋10 EXP</span></div></div><p class="muted" style="margin-top:16px">Mẹo Ninja: Đọc Pinyin thành tiếng, chú ý 4 thanh điệu và ôn lại từ đã học.</p><div class="toast" id="saveNote">✓ Tiến độ được lưu trên thiết bị này.</div></aside></div>
-<section class="section panel" id="learn"><div class="section-head"><h2>📚 Học từ vựng HSK 1</h2><button class="secondary" onclick="show('home')">← Trang chủ</button></div><p class="muted">Học 20 từ cơ bản đầu tiên. Nhấn “Đã ghi nhớ” để lưu tiến độ.</p><div class="question" id="word">你好</div><div class="pinyin" id="pin">nǐ hǎo</div><div class="meaning" id="meaning">Xin chào</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="secondary" onclick="speakCurrent()">🔊 Nghe phát âm</button><button class="primary" onclick="markLearned()">✓ Đã ghi nhớ</button><button class="secondary" onclick="nextWord()">Từ tiếp theo →</button></div><div class="feedback" id="learnFeedback"></div></section>
-<section class="section panel" id="quiz"><div class="section-head"><h2>🎯 Trắc nghiệm Ninja</h2><button class="secondary" onclick="show('home')">← Trang chủ</button></div><div class="muted" id="quizCount">Câu 1</div><div class="question" id="quizWord">你好</div><div class="pinyin" id="quizPin">nǐ hǎo</div><div class="meaning">Chọn nghĩa tiếng Việt chính xác.</div><div class="answers" id="answers"></div><div class="feedback" id="quizFeedback"></div><div style="text-align:center"><button class="primary" id="nextQuestion" style="display:none" onclick="newQuestion()">Câu tiếp theo →</button></div></section>
-<section class="section panel" id="boss"><div class="section-head"><h2>🐲 Thử thách Boss</h2><button class="secondary" onclick="show('home')">← Trang chủ</button></div><div class="boss">🐉</div><div class="bossname">HẮC LONG · BOSS HSK 1</div><div class="barline"><i id="bossHp"></i></div><div class="battle-stats"><div>HP Boss<b id="bossHpText">100</b></div><div>HP Ninja<b id="heroHp">3</b></div><div>Đòn đánh<b id="hits">0</b></div></div><div class="question" id="bossWord">你好</div><div class="pinyin" id="bossPin">nǐ hǎo</div><div class="meaning">Từ này có nghĩa là gì?</div><div class="answers" id="bossAnswers"></div><div class="feedback" id="bossFeedback"></div><div style="text-align:center"><button class="primary" id="bossAgain" style="display:none" onclick="startBoss()">Đánh lại</button></div></section>
-<section class="section panel" id="characters"><div class="section-head"><h2>🥷 Chọn Ninja đồng hành</h2><button class="secondary" onclick="show('home')">← Trang chủ</button></div><div class="characters" id="charList"></div><div class="feedback" id="charFeedback"></div></section>
-<div class="foot">HANZI NINJA · MOBILE EDITION 0.2 · Nội dung học tập đang được mở rộng</div>
-
-<nav class="bottom-nav" aria-label="Điều hướng chính">
- <button class="nav-btn active" data-page="home" onclick="show('home')"><span class="nav-ico">🏯</span><span>Trang chủ</span></button>
- <button class="nav-btn" data-page="learn" onclick="show('learn')"><span class="nav-ico">📚</span><span>Học từ</span></button>
- <button class="nav-btn" data-page="quiz" onclick="startQuiz()"><span class="nav-ico">🎯</span><span>Luyện tập</span></button>
- <button class="nav-btn" data-page="characters" onclick="show('characters')"><span class="nav-ico">🥷</span><span>Ninja</span></button>
-</nav>
-</main>
+<header><img src=icon-192.png alt=""><b>HANZI NINJA</b><span id=score></span></header><div id=alertMsg role=status></div><main id=app></main><nav id=menu></nav>
 <script>
-const words=[
-['你好','nǐ hǎo','Xin chào'],['谢谢','xièxie','Cảm ơn'],['再见','zàijiàn','Tạm biệt'],['我','wǒ','Tôi, mình'],['你','nǐ','Bạn'],['他','tā','Anh ấy'],['她','tā','Cô ấy'],['是','shì','Là, thì, đúng'],['不','bù','Không'],['好','hǎo','Tốt, khỏe'],['人','rén','Người'],['中国','Zhōngguó','Trung Quốc'],['越南','Yuènán','Việt Nam'],['学生','xuésheng','Học sinh'],['老师','lǎoshī','Giáo viên'],['朋友','péngyou','Bạn bè'],['水','shuǐ','Nước'],['吃','chī','Ăn'],['喝','hē','Uống'],['喜欢','xǐhuan','Thích']
-];
-const chars=[['🥷🏻','Ninja Khởi Đầu','Cân bằng'],['🗡️','Kiếm Khách','Tập trung phản xạ'],['🧙🏻','Pháp Sư','Bậc thầy từ vựng']];
-let data=JSON.parse(localStorage.getItem('hn-data')||'{"xp":0,"learned":[],"streak":0,"character":0}');
-let wi=0,qi=0,boss={hp:100,hero:3,hits:0,done:false},currentQ=0;
-function save(){localStorage.setItem('hn-data',JSON.stringify(data));document.getElementById('xp').textContent=data.xp;document.getElementById('level').textContent=1+Math.floor(data.xp/100);document.getElementById('streak').textContent=data.streak;document.getElementById('learned').textContent=data.learned.length;document.getElementById('progress').style.width=(data.learned.length/20*100)+'%'}
-function show(id){
- document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
- document.querySelectorAll('.homeContent').forEach(x=>x.style.display=(id==='home'?'':'none'));
- if(id!=='home')document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
- window.scrollTo({top:0,behavior:'smooth'});
- if(id==='learn')renderWord();
- if(id==='characters')renderChars();
-}
-function renderWord(){let w=words[wi];word.textContent=w[0];pin.textContent=w[1];meaning.textContent=w[2];learnFeedback.textContent=data.learned.includes(wi)?'✓ Bạn đã ghi nhớ từ này.':''}
-function nextWord(){wi=(wi+1)%words.length;renderWord()}
-function markLearned(){if(!data.learned.includes(wi)){data.learned.push(wi);data.xp+=10;data.streak++;save();learnFeedback.textContent='Tuyệt vời! +10 EXP';}else learnFeedback.textContent='Từ này đã được ghi nhớ rồi.'}
-function speakCurrent(){let w=words[wi][0];if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(w);u.lang='zh-CN';speechSynthesis.speak(u)}else learnFeedback.textContent='Trình duyệt chưa hỗ trợ đọc văn bản.'}
-function makeOptions(correct){let pool=words.filter(x=>x!==correct).sort(()=>Math.random()-.5).slice(0,3);return [...pool,correct].sort(()=>Math.random()-.5)}
-function newQuestion(){currentQ=Math.floor(Math.random()*words.length);let w=words[currentQ];quizWord.textContent=w[0];quizPin.textContent=w[1];quizCount.textContent='Luyện tập · câu '+(++qi);quizFeedback.textContent='';nextQuestion.style.display='none';answers.innerHTML='';makeOptions(w).forEach(a=>{let b=document.createElement('button');b.className='answer';b.textContent=a[2];b.onclick=()=>{if(b.dataset.done)return;document.querySelectorAll('#answers button').forEach(x=>x.dataset.done='1');if(a===w){b.classList.add('correct');quizFeedback.textContent='Chính xác! +5 EXP';data.xp+=5;data.streak++;}else{b.classList.add('wrong');quizFeedback.textContent='Chưa đúng. Đáp án: '+w[2];data.streak=0}save();nextQuestion.style.display='inline-block'};answers.appendChild(b)})}
-function startQuiz(){show('quiz');newQuestion()}
-function startBoss(){boss={hp:100,hero:3,hits:0,done:false};show('boss');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));renderBoss()}
-function renderBoss(){bossHp.style.width=boss.hp+'%';bossHpText.textContent=boss.hp;heroHp.textContent=boss.hero;hits.textContent=boss.hits;bossAgain.style.display=boss.done?'inline-block':'none';bossWord.textContent=words[currentQ][0];bossPin.textContent=words[currentQ][1];bossFeedback.textContent=boss.done?(boss.hp<=0?'🎉 Bạn đã đánh bại Hắc Long! +30 EXP':'💨 Ninja đã hết HP. Hãy luyện thêm rồi thử lại!'):'';bossAnswers.innerHTML='';if(boss.done)return;makeOptions(words[currentQ]).forEach(a=>{let b=document.createElement('button');b.className='answer';b.textContent=a[2];b.onclick=()=>{if(boss.done)return;if(a===words[currentQ]){boss.hp=Math.max(0,boss.hp-25);boss.hits++;bossFeedback.textContent='Trúng đòn! Boss mất 25 HP.'}else{boss.hero--;bossFeedback.textContent='Boss phản công! Ninja mất 1 HP.'}if(boss.hp<=0||boss.hero<=0){boss.done=true;if(boss.hp<=0)data.xp+=30;data.streak=boss.hp<=0?data.streak+1:0;save()}else currentQ=Math.floor(Math.random()*words.length);renderBoss()};bossAnswers.appendChild(b)})}
-function renderChars(){charList.innerHTML='';chars.forEach((c,i)=>{let d=document.createElement('button');d.className='char '+(data.character===i?'selected':'');d.innerHTML='<div class="avatar">'+c[0]+'</div><b>'+c[1]+'</b><small>'+c[2]+'</small>'+(data.character===i?'<p style="color:#f3bd55">Đang chọn</p>':'');d.onclick=()=>{data.character=i;save();renderChars();charFeedback.textContent='Đã chọn '+c[1]};charList.appendChild(d)})}
-document.querySelectorAll('.mode')[1].onclick=startQuiz;
-save();renderWord();renderChars();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script></body></html>
+const units=`Chào hỏi|你好/nǐ hǎo/Xin chào|谢谢/xièxie/Cảm ơn|再见/zàijiàn/Tạm biệt|我/wǒ/Tôi|你/nǐ/Bạn|他/tā/Anh ấy|她/tā/Cô ấy|是/shì/Là|不/bù/Không|好/hǎo/Tốt, khỏe|人/rén/Người|中国/Zhōngguó/Trung Quốc|越南/Yuènán/Việt Nam|学生/xuésheng/Học sinh|老师/lǎoshī/Giáo viên
+Làm quen|朋友/péngyou/Bạn bè|叫/jiào/Gọi, tên là|名字/míngzi/Tên|什么/shénme/Cái gì|哪/nǎ/Nào|国/guó/Quốc gia|谁/shéi/Ai|吗/ma/Trợ từ hỏi có không|呢/ne/Còn … thì sao|很/hěn/Rất|高兴/gāoxìng/Vui|认识/rènshi/Quen biết|也/yě/Cũng|我们/wǒmen/Chúng tôi|您/nín/Ngài, ông bà
+Ăn uống|水/shuǐ/Nước|吃/chī/Ăn|喝/hē/Uống|喜欢/xǐhuan/Thích|米饭/mǐfàn/Cơm|茶/chá/Trà|咖啡/kāfēi/Cà phê|牛奶/niúnǎi/Sữa bò|苹果/píngguǒ/Táo|水果/shuǐguǒ/Trái cây|菜/cài/Món ăn, rau|面条/miàntiáo/Mì sợi|鸡蛋/jīdàn/Trứng gà|想/xiǎng/Muốn, nhớ|杯子/bēizi/Cốc
+Số đếm|零/líng/Số 0|一/yī/Số 1|二/èr/Số 2|三/sān/Số 3|四/sì/Số 4|五/wǔ/Số 5|六/liù/Số 6|七/qī/Số 7|八/bā/Số 8|九/jiǔ/Số 9|十/shí/Số 10|两/liǎng/Hai (trước lượng từ)|百/bǎi/Trăm|多少/duōshao/Bao nhiêu|个/gè/Lượng từ chung
+Gia đình|家/jiā/Nhà, gia đình|爸爸/bàba/Bố|妈妈/māma/Mẹ|哥哥/gēge/Anh trai|姐姐/jiějie/Chị gái|弟弟/dìdi/Em trai|妹妹/mèimei/Em gái|儿子/érzi/Con trai|女儿/nǚ’ér/Con gái|孩子/háizi/Trẻ con|爱/ài/Yêu|有/yǒu/Có|没有/méiyǒu/Không có|岁/suì/Tuổi|几/jǐ/Mấy
+Thời gian|今天/jīntiān/Hôm nay|昨天/zuótiān/Hôm qua|明天/míngtiān/Ngày mai|现在/xiànzài/Bây giờ|早上/zǎoshang/Buổi sáng sớm|上午/shàngwǔ/Buổi sáng|中午/zhōngwǔ/Buổi trưa|下午/xiàwǔ/Buổi chiều|晚上/wǎnshang/Buổi tối|点/diǎn/Giờ (thời điểm)|分钟/fēnzhōng/Phút|年/nián/Năm|月/yuè/Tháng|星期/xīngqī/Tuần|时候/shíhou/Lúc
+Đi lại|去/qù/Đi|来/lái/Đến|回/huí/Trở về|在/zài/Ở|哪儿/nǎr/Ở đâu|这儿/zhèr/Ở đây|那儿/nàr/Ở kia|前面/qiánmiàn/Phía trước|后面/hòumiàn/Phía sau|里面/lǐmiàn/Bên trong|坐/zuò/Ngồi|出租车/chūzūchē/Taxi|飞机/fēijī/Máy bay|车站/chēzhàn/Bến xe|走/zǒu/Đi bộ
+Học và làm|学校/xuéxiào/Trường học|学习/xuéxí/Học tập|汉语/Hànyǔ/Tiếng Trung|字/zì/Chữ|书/shū/Sách|读/dú/Đọc|写/xiě/Viết|说/shuō/Nói|听/tīng/Nghe|看/kàn/Xem|工作/gōngzuò/Làm việc|电脑/diànnǎo/Máy tính|同学/tóngxué/Bạn học|会/huì/Biết làm|能/néng/Có thể
+Mua sắm|买/mǎi/Mua|卖/mài/Bán|钱/qián/Tiền|块/kuài/Đồng (khẩu ngữ)|商店/shāngdiàn/Cửa hàng|东西/dōngxi/Đồ vật|衣服/yīfu/Quần áo|大/dà/Lớn|小/xiǎo/Nhỏ|多/duō/Nhiều|少/shǎo/Ít|贵/guì/Đắt|便宜/piányi/Rẻ|这个/zhège/Cái này|那个/nàge/Cái kia
+Sinh hoạt|天气/tiānqì/Thời tiết|热/rè/Nóng|冷/lěng/Lạnh|下雨/xiàyǔ/Mưa|睡觉/shuìjiào/Ngủ|起床/qǐchuáng/Thức dậy|打电话/dǎ diànhuà/Gọi điện|医院/yīyuàn/Bệnh viện|医生/yīshēng/Bác sĩ|猫/māo/Mèo|狗/gǒu/Chó|请/qǐng/Mời, xin|对不起/duìbuqǐ/Xin lỗi|没关系/méi guānxi/Không sao|不客气/bú kèqi/Không có gì`.split('\n').map(s=>s.split('|'))
+const words=units.flatMap(u=>u.slice(1).map(w=>w.split('/'))),$=id=>document.getElementById(id),B=(s,f,c='')=>`<button class="${c}" onclick="${f}">${s}</button>`,bar=(n,m)=>`<div class=bar><i style="width:${100*Math.min(1,n/m)}%"></i></div>`
+let d={xp:0,learned:[],wrong:[],wins:[],character:0,u:0,pos:0},mode=0,round,day=()=>new Date().toDateString()
+try{let old=JSON.parse(localStorage.getItem('hn-data')||'{}'),cur=JSON.parse(localStorage.getItem('hn-v1')||'null');Object.assign(d,cur||old);if(!cur)d.learned=d.learned.map(i=>i<16?i:i+14)}catch{}
+const names=['Lam Ảnh','Kiếm Khách','Pháp Sư'],bosses=['Hồ Ly','Hắc Miêu','Gấu Đá','Ưng Đêm','Sói Tuyết','Hổ Lửa','Bạch Xà','Quỷ Sương','Phượng Hoàng','Thanh Long'],beasts=Array.from('🦊🐈🐻🦅🐺🐯🐍👹🔥🐉')
+function save(){
+if(d.day!==day()){d.day=day();d.today=[]}
+try{localStorage.setItem('hn-v1',JSON.stringify(d))}catch{$('alertMsg').textContent='Không lưu được trên thiết bị này.'}
+$('score').innerHTML='<small>Cấp '+(1+Math.floor(d.xp/100))+' · '+d.xp+' XP</small>'}
+const ids=u=>Array.from({length:15},(_,i)=>u*15+i),count=u=>ids(u).filter(i=>d.learned.includes(i)).length
+function page(html,m){mode=m;save();$('app').innerHTML=html;$('menu').innerHTML=['⌂|Trang chủ','文|Học','⚔|Đấu Boss','↻|Ôn sai','忍|Ninja'].map((s,i)=>B('<b>'+s.replace('|','</b>'),['home()','card()','arena()','review()','profile()'][i],m===i?'active':'')).join('');scrollTo(0,0)}
+function home(){save();page(`<section class=hero><small>HÀNH TRÌNH · ${d.u+1}/10</small><h1>${units[d.u][0]}</h1><small>${count(d.u)}/15 từ · ${names[d.character]}</small></section>`+B('Tiếp tục học  →','card()','cta')+`<section><div class=row><b>Nhiệm vụ hôm nay</b><small>${Math.min(d.today.length,5)}/5</small></div>${bar(d.today.length,5)}<small>${d.today.length>=5?'Đã nhận 20 XP':'Trả lời đúng 5 từ khác nhau để nhận 20 XP'}</small></section><div class=row><h2>Lộ trình sơ cấp</h2><small>${d.learned.length}/150 đã nhớ</small></div>`+units.map((u,i)=>B(`<span class=num>${('0'+(i+1)).slice(-2)}</span>${u[0]}<small>${d.wins.includes(i)?'★ ':''}${count(i)}/15 →</small>`,'openUnit('+i+')','tile')).join(''),0)}
+function openUnit(u){d.u=u;d.pos=Math.max(0,ids(u).findIndex(i=>!d.learned.includes(i)));card()}
+function speak(i){if(!window.speechSynthesis)return notice();speechSynthesis.cancel();let s=new SpeechSynthesisUtterance(words[i][0]);s.lang='zh-CN';s.rate=.78;s.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice()};speechSynthesis.speak(s)}
+function notice(){$('alertMsg').textContent='Không phát được âm thanh. Hãy kiểm tra giọng tiếng Trung trên máy.'}
+function card(){let i=d.u*15+d.pos,w=words[i];page(`<div class=row><h2>${units[d.u][0]}</h2><small>Thẻ ${d.pos+1}/15</small></div>${bar(d.pos+1,15)}<section class=center><div class=han lang=zh>${w[0]}</div><div class=pin>${w[1]}</div><h2>${w[2]}</h2>${B('▷  Nghe phát âm','speak('+i+')')}</section><div class=row>${B('← Trước','move(-1)')+B('Sau →','move(1)')}</div>`+B(d.learned.includes(i)?'✓ Đã nhớ · Tiếp tục':'Đã nhớ  +10 XP','mark('+i+')','cta')+B('Trắc nghiệm','start(1)')+B('Đấu '+bosses[d.u],'arena()'),1)}
+function move(n){d.pos=(d.pos+n+15)%15;card()}
+function mark(i){if(!d.learned.includes(i)){d.learned.push(i);d.xp+=10}if(d.pos===14)arena();else move(1)}
+function profile(){page('<h1>Chọn ninja</h1>'+names.map((s,i)=>B(['🥷','⚔️','🔮'][i]+' '+s+(i===d.character?' ✓':''),'d.character='+i+';profile()',i===d.character?'active':'')).join('')+'<p>Đã thắng '+d.wins.length+'/10 Boss · Tiến độ lưu trên trình duyệt này.</p><small>BLUE NINJA 1.0</small>',4)}
+function arena(){page(`<small>BÀI ${d.u+1} · ${units[d.u][0]}</small><section class=center><div class=han>${beasts[d.u]}</div><h1>${bosses[d.u]}</h1><p>Đúng 5 câu trước khi sai 3 lần. Thắng lần đầu nhận thêm 50 XP.</p></section>`+B('Vào trận','start(2)','cta')+B('Luyện trắc nghiệm','start(1)')+B('Chọn bài khác','home()'),2)}
+function review(){page('<h1>Ôn từ sai · '+d.wrong.length+'</h1>'+(d.wrong.length?B('Ôn ngay','start(3)','cta')+d.wrong.map(i=>B(words[i].join(' · '),'speak('+i+')')).join(''):'<p>Chưa có từ cần ôn. Trả lời sai khi luyện tập hoặc đấu Boss sẽ thêm từ vào đây.</p>'+B('Luyện ngay','start(1)','cta')),3)}
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(m){round={m,list:shuffle(m===3?[...d.wrong]:ids(d.u)),k:0,right:0,miss:0};question()}
+function question(){let r=round,i=r.list[r.k],u=Math.floor(i/15);r.lock=false;let choices=shuffle([i,...shuffle(ids(u).filter(n=>n!==i)).slice(0,3)])
+page((r.m===2?`<div class="row fight"><div>${names[d.character]} · ${3-r.miss} ♥${bar(3-r.miss,3)}</div><div class=enemy>${bosses[u]} · ${5-r.right} ♥${bar(5-r.right,5)}</div></div><div class="row fight"><img id=player src=icon-192.png alt=Ninja><b>VS</b><span id=enemy style="font-size:44px">${beasts[u]}</span></div>`:'<h2>Câu '+(r.k+1)+' / '+r.list.length+'</h2>')+`<section class=center><small>Chọn nghĩa tiếng Việt</small><div class=han>${words[i][0]}</div><div class=pin>${words[i][1]}</div>${B('▷ Nghe','speak('+i+')')}</section><div class=grid>${choices.map(n=>B(words[n][2],'answer('+n+')','opt o'+n)).join('')}</div><div id=result role=status></div>`,r.m)}
+function answer(n){let r=round;if(r.lock)return;r.lock=true;save();let i=r.list[r.k],ok=n===i,bonus=0
+if(ok){r.right++;d.xp+=5;d.wrong=d.wrong.filter(x=>x!==i);if(!d.today.includes(i)){d.today.push(i);if(d.today.length===5){bonus=20;d.xp+=20}}}
+else{r.miss++;if(!d.wrong.includes(i))d.wrong.push(i);document.querySelector('.o'+n).classList.add('bad')}
+document.querySelector('.o'+i).classList.add('good')
+if(r.m===2){$(ok?'enemy':'player').classList.add('hit');let h=document.querySelectorAll('.fight>div');h[0].innerHTML=names[d.character]+' · '+(3-r.miss)+' ♥'+bar(3-r.miss,3);h[1].innerHTML=bosses[d.u]+' · '+(5-r.right)+' ♥'+bar(5-r.right,5)}
+r.k++;r.end=r.k===r.list.length||r.m===2&&(r.right===5||r.miss===3)
+if(r.m===2&&r.right===5&&!d.wins.includes(d.u)){d.wins.push(d.u);d.xp+=50;bonus+=50}
+save();$('result').innerHTML='<p>'+(ok?'Đúng! +'+(5+bonus)+' XP':'Đã lưu để ôn · '+words[i][0]+' = '+words[i][2])+'</p>'+B(r.end?'Kết quả':'Câu tiếp →',r.end?'finish()':'question()','cta');$('result').scrollIntoView({block:'nearest'})}
+function finish(){let r=round;page('<section class=center><h1>'+(r.m===2?(r.right===5?'★ Chiến thắng':'Hết máu'):'Hoàn thành')+'</h1><p>Đúng '+r.right+'/'+r.k+' câu · '+d.wrong.length+' từ cần ôn</p></section>'+B('Ôn từ sai','review()')+(r.m!==3?B('Chơi lại','start('+r.m+')'):'')+B('Về trang chủ','home()','cta'),r.m)}
+home();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
+</script></html>
