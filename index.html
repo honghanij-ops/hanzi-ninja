@@ -1,10 +1,481 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hanzi Ninja • Sơ cấp</title><link rel=manifest href=manifest.webmanifest><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon href=icon-192.png><meta name=theme-color content="#091633">
-<style>
-*{box-sizing:border-box}body{background:#091633;color:#f5f8ff;margin:auto;max-width:520px;font:16px/1.5 system-ui;padding:calc(16px + env(safe-area-inset-top)) 17px calc(104px + env(safe-area-inset-bottom))}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:19px;font-size:14px;letter-spacing:1px}img{width:42px;border-radius:12px}header b{margin-right:auto}small,p{color:#bacbef}small{font-size:13px}h1,h2,p{margin:7px 0 13px}h1{font-size:25px}h2{font-size:19px}button,section{background:#12264c;border:1px solid #27406b;color:inherit;border-radius:17px;padding:15px;margin:5px 0;width:100%}button{font:600 16px system-ui;min-height:48px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}.cta{background:#ffca5a;color:#14203d;border:none}.good,.active{color:#70f6cd;border-color:#50cdb0}.bad{color:#ffb7bb;border-color:#fd758c}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);background:#0d1e40;padding:6px 8px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #294272}nav button{font-size:13px;padding:6px;background:none;border-color:transparent;color:#b8c9e7}nav b{display:block;font-size:18px}.hero{background:#102c6b url(icon-512.png) no-repeat right center;background-size:39% auto;padding:20px 12px;background-blend-mode:lighten}.hero h1{max-width:65%}.bar{background:#071632;border-radius:8px;overflow:hidden;height:8px;margin:10px 0}.bar i{display:block;height:100%;background:#59e1cb}.tile{text-align:left;display:flex;gap:12px;align-items:center}.num{color:#9dc7ff;background:#203e75;padding:10px;border-radius:12px}.tile small{margin-left:auto}.center{text-align:center}.han{font:bold clamp(42px,14vw,68px) system-ui;margin:14px 0}.pin{color:#ffcf6f;font-size:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid button{padding:12px 6px;margin:0}.hit{animation:hit .35s}@keyframes hit{50%{transform:translateX(-9px);filter:brightness(2)}}.fight img{width:60px}.fight>div{flex:1}.fight .enemy i{background:#ff8390}#alertMsg{color:#ffcc73}
-</style>
-<header><img src=icon-192.png alt=""><b>HANZI NINJA</b><span id=score></span></header><div id=alertMsg role=status></div><main id=app></main><nav id=menu></nav>
-<script>
-const units=`Chào hỏi|你好/nǐ hǎo/Xin chào|谢谢/xièxie/Cảm ơn|再见/zàijiàn/Tạm biệt|我/wǒ/Tôi|你/nǐ/Bạn|他/tā/Anh ấy|她/tā/Cô ấy|是/shì/Là|不/bù/Không|好/hǎo/Tốt, khỏe|人/rén/Người|中国/Zhōngguó/Trung Quốc|越南/Yuènán/Việt Nam|学生/xuésheng/Học sinh|老师/lǎoshī/Giáo viên
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Hanzi Ninja • Sơ cấp</title
+  ><link rel="manifest" href="manifest.webmanifest" /><link
+    rel="apple-touch-icon"
+    href="apple-touch-icon.png"
+  /><link rel="icon" href="icon-192.png" /><meta
+    name="theme-color"
+    content="#091633"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #091633;
+      color: #f5f8ff;
+      margin: auto;
+      max-width: 520px;
+      font: 16px/1.5 system-ui;
+      padding: calc(16px + env(safe-area-inset-top)) 17px
+        calc(104px + env(safe-area-inset-bottom));
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      margin-bottom: 19px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    img {
+      width: 42px;
+      border-radius: 12px;
+    }
+    header b {
+      margin-right: auto;
+    }
+    small,
+    p {
+      color: #bacbef;
+    }
+    small {
+      font-size: 13px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 7px 0 13px;
+    }
+    h1 {
+      font-size: 25px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    button,
+    section {
+      background: #12264c;
+      border: 1px solid #27406b;
+      color: inherit;
+      border-radius: 17px;
+      padding: 15px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    button {
+      font: 600 16px system-ui;
+      min-height: 48px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .cta {
+      background: #ffca5a;
+      color: #14203d;
+      border: none;
+    }
+    .good,
+    .active {
+      color: #70f6cd;
+      border-color: #50cdb0;
+    }
+    .bad {
+      color: #ffb7bb;
+      border-color: #fd758c;
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 520px);
+      background: #0d1e40;
+      padding: 6px 8px calc(7px + env(safe-area-inset-bottom));
+      border-top: 1px solid #294272;
+    }
+    nav button {
+      font-size: 13px;
+      padding: 6px;
+      background: none;
+      border-color: transparent;
+      color: #b8c9e7;
+    }
+    nav b {
+      display: block;
+      font-size: 18px;
+    }
+    .hero {
+      background: #102c6b url(icon-512.png) no-repeat right center;
+      background-size: 39% auto;
+      padding: 20px 12px;
+      background-blend-mode: lighten;
+    }
+    .hero h1 {
+      max-width: 65%;
+    }
+    .bar {
+      background: #071632;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 8px;
+      margin: 10px 0;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: #59e1cb;
+    }
+    .tile {
+      text-align: left;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .num {
+      color: #9dc7ff;
+      background: #203e75;
+      padding: 10px;
+      border-radius: 12px;
+    }
+    .tile small {
+      margin-left: auto;
+    }
+    .center {
+      text-align: center;
+    }
+    .han {
+      font: bold clamp(42px, 14vw, 68px) system-ui;
+      margin: 14px 0;
+    }
+    .pin {
+      color: #ffcf6f;
+      font-size: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .grid button {
+      padding: 12px 6px;
+      margin: 0;
+    }
+    .hit {
+      animation: hit 0.35s;
+    }
+    @keyframes hit {
+      50% {
+        transform: translateX(-9px);
+        filter: brightness(2);
+      }
+    }
+    .fight img {
+      width: 60px;
+    }
+    .fight > div {
+      flex: 1;
+    }
+    .fight .enemy i {
+      background: #ff8390;
+    }
+    #alertMsg {
+      color: #ffcc73;
+    }
+    body {
+      background:
+        radial-gradient(ellipse 100% 460px at 60% 0, #153269, transparent),
+        #08142d;
+      font-family: system-ui;
+      min-height: 100vh;
+    }
+    header {
+      margin-bottom: 14px;
+    }
+    header img {
+      width: 36px;
+    }
+    header b {
+      font-size: 13px;
+    }
+    #score small {
+      font-size: 12px;
+      color: #ffda93;
+    }
+    section,
+    .tile {
+      border-color: #253d67;
+    }
+    button {
+      border-radius: 15px;
+    }
+    .hero {
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #183a86, #2155bc);
+      padding: 21px;
+      border-radius: 24px;
+      border: 1px solid #3260aa;
+      margin-bottom: 10px;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, transparent 48%, #153879 48%),
+        linear-gradient(25deg, #12306d 42%, transparent 42%);
+      clip-path: polygon(
+        0 91%,
+        38% 54%,
+        49% 69%,
+        63% 33%,
+        83% 61%,
+        100% 32%,
+        100% 100%,
+        0 100%
+      );
+      z-index: -2;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      right: -2%;
+      top: 3%;
+      width: 48%;
+      height: 94%;
+      background: url(icon-512.png) center/contain no-repeat;
+      clip-path: polygon(
+        20% 14%,
+        80% 14%,
+        80% 55%,
+        76% 67%,
+        69% 77%,
+        50% 89%,
+        31% 77%,
+        24% 67%,
+        20% 55%
+      );
+      z-index: -1;
+    }
+    .hero small {
+      color: #dbedff;
+    }
+    .hero h1 {
+      margin: 6px 0;
+      font-size: 26px;
+    }
+    .hero .cta {
+      width: 55%;
+      margin: 15px 0 0;
+      padding: 12px;
+      font-size: 15px;
+    }
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .quick button {
+      font-size: 14px;
+      padding: 12px 0;
+    }
+    .quick b {
+      display: block;
+      font-size: 22px;
+      color: #76e3e4;
+      margin-bottom: 4px;
+    }
+    .quick button:nth-child(2) b {
+      color: #ffcb78;
+    }
+    .quick button:last-child b {
+      color: #beaaff;
+    }
+    .tile {
+      padding: 12px;
+      font-size: 15px;
+    }
+    .tile .num {
+      padding: 7px 11px;
+      background: #1b3973;
+    }
+    .tray,
+    .bank {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      min-height: 74px;
+    }
+    .tray {
+      padding: 10px;
+      border: 1px dashed #6294cb;
+      border-radius: 14px;
+      background: #091838;
+      margin-bottom: 12px;
+    }
+    .tray button,
+    .bank button {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 21px;
+      margin: 0;
+    }
+    .picked {
+      background: #275dcc;
+    }
+    .chip {
+      background: #203a69;
+    }
+    .wave {
+      font-size: 34px;
+      color: #77e5ee;
+      margin: 16px;
+    }
+    summary {
+      padding: 10px;
+      color: #c4ddff;
+    }
+    .opt {
+      min-height: 60px;
+    }
+    .good {
+      background: #10403f;
+    }
+    .bad {
+      background: #592443;
+    }
+    #result {
+      scroll-margin-bottom: calc(115px + env(safe-area-inset-bottom));
+    }
+    nav {
+      z-index: 3;
+    }
+    nav button {
+      font-size: 12px;
+      padding: 6px 1px;
+    }
+    nav .active {
+      background: #16375c;
+      border: none;
+    }
+    input {
+      max-width: 100%;
+    }
+    .fight {
+      padding: 4px 0;
+    }
+    #enemy {
+      filter: drop-shadow(0 5px 10px #ff826682);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+
+    .school {
+      background: linear-gradient(120deg, #124461, #10274c);
+      border-color: #257490;
+    }
+    .school button {
+      padding: 8px;
+      font-size: 14px;
+    }
+    .tile small {
+      white-space: nowrap;
+    }
+    input:not([type="file"]) {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border: 1px solid #5374a9;
+      background: #092043;
+      border-radius: 12px;
+      color: white;
+      margin: 8px 0;
+    }
+    .mini {
+      width: auto;
+      padding: 10px;
+      margin: 3px;
+      font-size: 20px;
+    }
+    .paper {
+      position: relative;
+      max-width: 320px;
+      aspect-ratio: 1;
+      margin: 10px auto;
+      background:
+        linear-gradient(#deb9b9, #deb9b9) center/1px 100% no-repeat,
+        linear-gradient(#deb9b9, #deb9b9) center/100% 1px no-repeat,
+        #fffaf1;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+    }
+    .paper span {
+      font: min(60vw, 246px) serif;
+      color: #bccbe0;
+    }
+    .paper canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      touch-action: none;
+    }
+    a {
+      color: #8fe2ff;
+    }
+  </style>
+  <header>
+    <img src="icon-192.png" alt="" /><b>HANZI NINJA</b><span id="score"></span>
+  </header>
+  <div id="alertMsg" role="status"></div>
+  <main id="app"></main>
+  <nav id="menu"></nav>
+  <script>
+    /* hsk3.1-syllabus
+MIT License
+
+Copyright (c) 2026 leonsilicon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+
+    const units =
+      `Chào hỏi|你好/nǐ hǎo/Xin chào|谢谢/xièxie/Cảm ơn|再见/zàijiàn/Tạm biệt|我/wǒ/Tôi|你/nǐ/Bạn|他/tā/Anh ấy|她/tā/Cô ấy|是/shì/Là|不/bù/Không|好/hǎo/Tốt, khỏe|人/rén/Người|中国/Zhōngguó/Trung Quốc|越南/Yuènán/Việt Nam|学生/xuésheng/Học sinh|老师/lǎoshī/Giáo viên
 Làm quen|朋友/péngyou/Bạn bè|叫/jiào/Gọi, tên là|名字/míngzi/Tên|什么/shénme/Cái gì|哪/nǎ/Nào|国/guó/Quốc gia|谁/shéi/Ai|吗/ma/Trợ từ hỏi có không|呢/ne/Còn … thì sao|很/hěn/Rất|高兴/gāoxìng/Vui|认识/rènshi/Quen biết|也/yě/Cũng|我们/wǒmen/Chúng tôi|您/nín/Ngài, ông bà
 Ăn uống|水/shuǐ/Nước|吃/chī/Ăn|喝/hē/Uống|喜欢/xǐhuan/Thích|米饭/mǐfàn/Cơm|茶/chá/Trà|咖啡/kāfēi/Cà phê|牛奶/niúnǎi/Sữa bò|苹果/píngguǒ/Táo|水果/shuǐguǒ/Trái cây|菜/cài/Món ăn, rau|面条/miàntiáo/Mì sợi|鸡蛋/jīdàn/Trứng gà|想/xiǎng/Muốn, nhớ|杯子/bēizi/Cốc
 Số đếm|零/líng/Số 0|一/yī/Số 1|二/èr/Số 2|三/sān/Số 3|四/sì/Số 4|五/wǔ/Số 5|六/liù/Số 6|七/qī/Số 7|八/bā/Số 8|九/jiǔ/Số 9|十/shí/Số 10|两/liǎng/Hai (trước lượng từ)|百/bǎi/Trăm|多少/duōshao/Bao nhiêu|个/gè/Lượng từ chung
@@ -13,39 +484,1964 @@ Thời gian|今天/jīntiān/Hôm nay|昨天/zuótiān/Hôm qua|明天/míngtiā
 Đi lại|去/qù/Đi|来/lái/Đến|回/huí/Trở về|在/zài/Ở|哪儿/nǎr/Ở đâu|这儿/zhèr/Ở đây|那儿/nàr/Ở kia|前面/qiánmiàn/Phía trước|后面/hòumiàn/Phía sau|里面/lǐmiàn/Bên trong|坐/zuò/Ngồi|出租车/chūzūchē/Taxi|飞机/fēijī/Máy bay|车站/chēzhàn/Bến xe|走/zǒu/Đi bộ
 Học và làm|学校/xuéxiào/Trường học|学习/xuéxí/Học tập|汉语/Hànyǔ/Tiếng Trung|字/zì/Chữ|书/shū/Sách|读/dú/Đọc|写/xiě/Viết|说/shuō/Nói|听/tīng/Nghe|看/kàn/Xem|工作/gōngzuò/Làm việc|电脑/diànnǎo/Máy tính|同学/tóngxué/Bạn học|会/huì/Biết làm|能/néng/Có thể
 Mua sắm|买/mǎi/Mua|卖/mài/Bán|钱/qián/Tiền|块/kuài/Đồng (khẩu ngữ)|商店/shāngdiàn/Cửa hàng|东西/dōngxi/Đồ vật|衣服/yīfu/Quần áo|大/dà/Lớn|小/xiǎo/Nhỏ|多/duō/Nhiều|少/shǎo/Ít|贵/guì/Đắt|便宜/piányi/Rẻ|这个/zhège/Cái này|那个/nàge/Cái kia
-Sinh hoạt|天气/tiānqì/Thời tiết|热/rè/Nóng|冷/lěng/Lạnh|下雨/xiàyǔ/Mưa|睡觉/shuìjiào/Ngủ|起床/qǐchuáng/Thức dậy|打电话/dǎ diànhuà/Gọi điện|医院/yīyuàn/Bệnh viện|医生/yīshēng/Bác sĩ|猫/māo/Mèo|狗/gǒu/Chó|请/qǐng/Mời, xin|对不起/duìbuqǐ/Xin lỗi|没关系/méi guānxi/Không sao|不客气/bú kèqi/Không có gì`.split('\n').map(s=>s.split('|'))
-const words=units.flatMap(u=>u.slice(1).map(w=>w.split('/'))),$=id=>document.getElementById(id),B=(s,f,c='')=>`<button class="${c}" onclick="${f}">${s}</button>`,bar=(n,m)=>`<div class=bar><i style="width:${100*Math.min(1,n/m)}%"></i></div>`
-let d={xp:0,learned:[],wrong:[],wins:[],character:0,u:0,pos:0},mode=0,round,day=()=>new Date().toDateString()
-try{let old=JSON.parse(localStorage.getItem('hn-data')||'{}'),cur=JSON.parse(localStorage.getItem('hn-v1')||'null');Object.assign(d,cur||old);if(!cur)d.learned=d.learned.map(i=>i<16?i:i+14)}catch{}
-const names=['Lam Ảnh','Kiếm Khách','Pháp Sư'],bosses=['Hồ Ly','Hắc Miêu','Gấu Đá','Ưng Đêm','Sói Tuyết','Hổ Lửa','Bạch Xà','Quỷ Sương','Phượng Hoàng','Thanh Long'],beasts=Array.from('🦊🐈🐻🦅🐺🐯🐍👹🔥🐉')
-function save(){
-if(d.day!==day()){d.day=day();d.today=[]}
-try{localStorage.setItem('hn-v1',JSON.stringify(d))}catch{$('alertMsg').textContent='Không lưu được trên thiết bị này.'}
-$('score').innerHTML='<small>Cấp '+(1+Math.floor(d.xp/100))+' · '+d.xp+' XP</small>'}
-const ids=u=>Array.from({length:15},(_,i)=>u*15+i),count=u=>ids(u).filter(i=>d.learned.includes(i)).length
-function page(html,m){mode=m;save();$('app').innerHTML=html;$('menu').innerHTML=['⌂|Trang chủ','文|Học','⚔|Đấu Boss','↻|Ôn sai','忍|Ninja'].map((s,i)=>B('<b>'+s.replace('|','</b>'),['home()','card()','arena()','review()','profile()'][i],m===i?'active':'')).join('');scrollTo(0,0)}
-function home(){save();page(`<section class=hero><small>HÀNH TRÌNH · ${d.u+1}/10</small><h1>${units[d.u][0]}</h1><small>${count(d.u)}/15 từ · ${names[d.character]}</small></section>`+B('Tiếp tục học  →','card()','cta')+`<section><div class=row><b>Nhiệm vụ hôm nay</b><small>${Math.min(d.today.length,5)}/5</small></div>${bar(d.today.length,5)}<small>${d.today.length>=5?'Đã nhận 20 XP':'Trả lời đúng 5 từ khác nhau để nhận 20 XP'}</small></section><div class=row><h2>Lộ trình sơ cấp</h2><small>${d.learned.length}/150 đã nhớ</small></div>`+units.map((u,i)=>B(`<span class=num>${('0'+(i+1)).slice(-2)}</span>${u[0]}<small>${d.wins.includes(i)?'★ ':''}${count(i)}/15 →</small>`,'openUnit('+i+')','tile')).join(''),0)}
-function openUnit(u){d.u=u;d.pos=Math.max(0,ids(u).findIndex(i=>!d.learned.includes(i)));card()}
-function speak(i){if(!window.speechSynthesis)return notice();speechSynthesis.cancel();let s=new SpeechSynthesisUtterance(words[i][0]);s.lang='zh-CN';s.rate=.78;s.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice()};speechSynthesis.speak(s)}
-function notice(){$('alertMsg').textContent='Không phát được âm thanh. Hãy kiểm tra giọng tiếng Trung trên máy.'}
-function card(){let i=d.u*15+d.pos,w=words[i];page(`<div class=row><h2>${units[d.u][0]}</h2><small>Thẻ ${d.pos+1}/15</small></div>${bar(d.pos+1,15)}<section class=center><div class=han lang=zh>${w[0]}</div><div class=pin>${w[1]}</div><h2>${w[2]}</h2>${B('▷  Nghe phát âm','speak('+i+')')}</section><div class=row>${B('← Trước','move(-1)')+B('Sau →','move(1)')}</div>`+B(d.learned.includes(i)?'✓ Đã nhớ · Tiếp tục':'Đã nhớ  +10 XP','mark('+i+')','cta')+B('Trắc nghiệm','start(1)')+B('Đấu '+bosses[d.u],'arena()'),1)}
-function move(n){d.pos=(d.pos+n+15)%15;card()}
-function mark(i){if(!d.learned.includes(i)){d.learned.push(i);d.xp+=10}if(d.pos===14)arena();else move(1)}
-function profile(){page('<h1>Chọn ninja</h1>'+names.map((s,i)=>B(['🥷','⚔️','🔮'][i]+' '+s+(i===d.character?' ✓':''),'d.character='+i+';profile()',i===d.character?'active':'')).join('')+'<p>Đã thắng '+d.wins.length+'/10 Boss · Tiến độ lưu trên trình duyệt này.</p><small>BLUE NINJA 1.0</small>',4)}
-function arena(){page(`<small>BÀI ${d.u+1} · ${units[d.u][0]}</small><section class=center><div class=han>${beasts[d.u]}</div><h1>${bosses[d.u]}</h1><p>Đúng 5 câu trước khi sai 3 lần. Thắng lần đầu nhận thêm 50 XP.</p></section>`+B('Vào trận','start(2)','cta')+B('Luyện trắc nghiệm','start(1)')+B('Chọn bài khác','home()'),2)}
-function review(){page('<h1>Ôn từ sai · '+d.wrong.length+'</h1>'+(d.wrong.length?B('Ôn ngay','start(3)','cta')+d.wrong.map(i=>B(words[i].join(' · '),'speak('+i+')')).join(''):'<p>Chưa có từ cần ôn. Trả lời sai khi luyện tập hoặc đấu Boss sẽ thêm từ vào đây.</p>'+B('Luyện ngay','start(1)','cta')),3)}
-function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(m){round={m,list:shuffle(m===3?[...d.wrong]:ids(d.u)),k:0,right:0,miss:0};question()}
-function question(){let r=round,i=r.list[r.k],u=Math.floor(i/15);r.lock=false;let choices=shuffle([i,...shuffle(ids(u).filter(n=>n!==i)).slice(0,3)])
-page((r.m===2?`<div class="row fight"><div>${names[d.character]} · ${3-r.miss} ♥${bar(3-r.miss,3)}</div><div class=enemy>${bosses[u]} · ${5-r.right} ♥${bar(5-r.right,5)}</div></div><div class="row fight"><img id=player src=icon-192.png alt=Ninja><b>VS</b><span id=enemy style="font-size:44px">${beasts[u]}</span></div>`:'<h2>Câu '+(r.k+1)+' / '+r.list.length+'</h2>')+`<section class=center><small>Chọn nghĩa tiếng Việt</small><div class=han>${words[i][0]}</div><div class=pin>${words[i][1]}</div>${B('▷ Nghe','speak('+i+')')}</section><div class=grid>${choices.map(n=>B(words[n][2],'answer('+n+')','opt o'+n)).join('')}</div><div id=result role=status></div>`,r.m)}
-function answer(n){let r=round;if(r.lock)return;r.lock=true;save();let i=r.list[r.k],ok=n===i,bonus=0
-if(ok){r.right++;d.xp+=5;d.wrong=d.wrong.filter(x=>x!==i);if(!d.today.includes(i)){d.today.push(i);if(d.today.length===5){bonus=20;d.xp+=20}}}
-else{r.miss++;if(!d.wrong.includes(i))d.wrong.push(i);document.querySelector('.o'+n).classList.add('bad')}
-document.querySelector('.o'+i).classList.add('good')
-if(r.m===2){$(ok?'enemy':'player').classList.add('hit');let h=document.querySelectorAll('.fight>div');h[0].innerHTML=names[d.character]+' · '+(3-r.miss)+' ♥'+bar(3-r.miss,3);h[1].innerHTML=bosses[d.u]+' · '+(5-r.right)+' ♥'+bar(5-r.right,5)}
-r.k++;r.end=r.k===r.list.length||r.m===2&&(r.right===5||r.miss===3)
-if(r.m===2&&r.right===5&&!d.wins.includes(d.u)){d.wins.push(d.u);d.xp+=50;bonus+=50}
-save();$('result').innerHTML='<p>'+(ok?'Đúng! +'+(5+bonus)+' XP':'Đã lưu để ôn · '+words[i][0]+' = '+words[i][2])+'</p>'+B(r.end?'Kết quả':'Câu tiếp →',r.end?'finish()':'question()','cta');$('result').scrollIntoView({block:'nearest'})}
-function finish(){let r=round;page('<section class=center><h1>'+(r.m===2?(r.right===5?'★ Chiến thắng':'Hết máu'):'Hoàn thành')+'</h1><p>Đúng '+r.right+'/'+r.k+' câu · '+d.wrong.length+' từ cần ôn</p></section>'+B('Ôn từ sai','review()')+(r.m!==3?B('Chơi lại','start('+r.m+')'):'')+B('Về trang chủ','home()','cta'),r.m)}
-home();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
-</script></html>
+Sinh hoạt|天气/tiānqì/Thời tiết|热/rè/Nóng|冷/lěng/Lạnh|下雨/xiàyǔ/Mưa|睡觉/shuìjiào/Ngủ|起床/qǐchuáng/Thức dậy|打电话/dǎ diànhuà/Gọi điện|医院/yīyuàn/Bệnh viện|医生/yīshēng/Bác sĩ|猫/māo/Mèo|狗/gǒu/Chó|请/qǐng/Mời, xin|对不起/duìbuqǐ/Xin lỗi|没关系/méi guānxi/Không sao|不客气/bú kèqi/Không có gì`
+        .split("\n")
+        .map((s) => s.split("|"));
+    const words = units.flatMap((u) => u.slice(1).map((w) => w.split("/"))),
+      $ = (id) => document.getElementById(id),
+      B = (s, f, c = "") => `<button class="${c}" onclick="${f}">${s}</button>`,
+      bar = (n, m) =>
+        `<div class=bar><i style="width:${100 * Math.min(1, n / m)}%"></i></div>`;
+    let d = {
+        xp: 0,
+        learned: [],
+        wrong: [],
+        wins: [],
+        character: 0,
+        u: 0,
+        pos: 0,
+      },
+      mode = 0,
+      round,
+      day = () => new Date().toDateString();
+    try {
+      let old = JSON.parse(localStorage.getItem("hn-data") || "{}"),
+        cur = JSON.parse(localStorage.getItem("hn-v1") || "null");
+      Object.assign(d, cur || old);
+      if (!cur) d.learned = d.learned.map((i) => (i < 16 ? i : i + 14));
+    } catch {}
+    const names = ["Lam Ảnh", "Kiếm Khách", "Pháp Sư"],
+      bosses = [
+        "Hồ Ly",
+        "Hắc Miêu",
+        "Gấu Đá",
+        "Ưng Đêm",
+        "Sói Tuyết",
+        "Hổ Lửa",
+        "Bạch Xà",
+        "Quỷ Sương",
+        "Phượng Hoàng",
+        "Thanh Long",
+      ],
+      beasts = Array.from("🦊🐈🐻🦅🐺🐯🐍👹🔥🐉");
+    function save() {
+      if (d.day !== day()) {
+        d.day = day();
+        d.today = [];
+      }
+      try {
+        localStorage.setItem("hn-v1", JSON.stringify(d));
+      } catch {
+        $("alertMsg").textContent = "Không lưu được trên thiết bị này.";
+      }
+      $("score").innerHTML =
+        "<small>Cấp " +
+        (1 + Math.floor(d.xp / 100)) +
+        " · " +
+        d.xp +
+        " XP</small>";
+    }
+    const ids = (u) => Array.from({ length: 15 }, (_, i) => u * 15 + i),
+      count = (u) => ids(u).filter((i) => d.learned.includes(i)).length;
+    function page(html, m) {
+      $("alertMsg").textContent = "";
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      mode = m === 6 ? 3 : m === 5 ? 1 : m;
+      m = mode;
+      save();
+      $("app").innerHTML = html;
+      $("menu").innerHTML = [
+        "⌂|Trang chủ",
+        "文|Học",
+        "⚔|Đấu Boss",
+        "↻|Ôn tập",
+        "忍|Ninja",
+      ]
+        .map((s, i) =>
+          B(
+            "<b>" + s.replace("|", "</b>"),
+            ["home()", "card()", "arena()", "review()", "profile()"][i],
+            m === i ? "active" : "",
+          ),
+        )
+        .join("");
+      scrollTo(0, 0);
+    }
+    function home() {
+      save();
+      page(
+        `<section class=hero><small>BÀI ${d.u + 1}/10</small><h1>${units[d.u][0]}</h1><small>${count(d.u)}/15 từ · ${names[d.character]}</small><br>${B("Học tiếp →", "card()", "cta")}</section><section class=school><div class=row><b>HSK 1 → 2</b><small>${H().seen.length}/500 mục</small></div>${bar(H().seen.length, 500)}<div class=row>${B("HSK 1", "hub(1)") + B("HSK 2", "hub(2)") + B("Luyện đề", "examMenu()")}</div><small>${H().rules.length}/25 ngữ pháp · ${pending().length + H().errors.length} mục cần ôn</small></section><div class=quick>${B("<b>▷</b>Luyện nghe", "start(5)") + B("<b>拼</b>Ghép câu", "phraseList()") + B("<b>↻</b>Ôn tập · " + (due().length + d.wrong.length), "review()")}</div><section><div class=row><b>Mục tiêu hôm nay</b><small>${Math.min(d.today.length, 5)}/5</small></div>${bar(d.today.length, 5)}<small>${d.today.length >= 5 ? "Đã nhận 20 XP" : "Trả lời đúng 5 từ khác nhau để nhận 20 XP"}</small></section><div class=row><small>✦ Chuỗi ${streak()} ngày</small><small>${d.sent.length}/30 câu · ${d.wins.length}/10 Boss</small></div><div class=row><h2>Giao tiếp</h2><small>${d.learned.length}/150 đã nhớ</small></div>` +
+          units
+            .map((u, i) =>
+              B(
+                `<span class=num>${("0" + (i + 1)).slice(-2)}</span>${u[0]}<small>${d.wins.includes(i) ? "★ " : ""}${count(i)}/15 →</small>`,
+                "openUnit(" + i + ")",
+                "tile",
+              ),
+            )
+            .join(""),
+        0,
+      );
+    }
+    function openUnit(u) {
+      d.u = u;
+      d.pos = Math.max(
+        0,
+        ids(u).findIndex((i) => !d.learned.includes(i)),
+      );
+      card();
+    }
+    function speak(i) {
+      say(words[i][0]);
+    }
+    function say(text, rate = 0.82) {
+      if (!window.speechSynthesis) return notice();
+      speechSynthesis.cancel();
+      let s = new SpeechSynthesisUtterance(text);
+      s.lang = "zh-CN";
+      s.rate = rate;
+      s.onerror = (e) => {
+        if (!["interrupted", "canceled"].includes(e.error)) notice();
+      };
+      speechSynthesis.speak(s);
+    }
+    function notice() {
+      $("alertMsg").textContent =
+        "Không phát được âm thanh. Hãy kiểm tra giọng tiếng Trung trên máy.";
+    }
+    function card() {
+      let i = d.u * 15 + d.pos,
+        w = words[i];
+      page(
+        `<div class=row><h2>${units[d.u][0]}</h2><small>Thẻ ${d.pos + 1}/15</small></div>${bar(d.pos + 1, 15)}<section class=center><div class=han lang=zh>${w[0]}</div><div class=pin>${w[1]}</div><h2>${w[2]}</h2>${B("▷  Nghe phát âm", "speak(" + i + ")")}</section><div class=row>${B("← Trước", "move(-1)") + B("Sau →", "move(1)")}</div>` +
+          B(
+            d.learned.includes(i) ? "✓ Đã nhớ · Tiếp tục" : "Đã nhớ  +10 XP",
+            "mark(" + i + ")",
+            "cta",
+          ) +
+          "<div class=row>" +
+          B("Luyện nghe", "start(5)") +
+          B("Ghép câu", "phraseList()") +
+          "</div>" +
+          B("Trắc nghiệm", "start(1)") +
+          B("Đấu " + bosses[d.u], "arena()"),
+        1,
+      );
+    }
+    function move(n) {
+      d.pos = (d.pos + n + 15) % 15;
+      card();
+    }
+    function mark(i) {
+      if (!d.learned.includes(i)) {
+        practice();
+        schedule(i, true);
+        d.learned.push(i);
+        d.xp += 10;
+      }
+      if (d.pos === 14) arena();
+      else move(1);
+    }
+    function profile() {
+      page(
+        "<h1>Chọn ninja</h1>" +
+          names
+            .map((s, i) =>
+              B(
+                ["🥷", "⚔️", "🔮"][i] +
+                  " " +
+                  s +
+                  (i === d.character ? " ✓" : ""),
+                "d.character=" + i + ";profile()",
+                i === d.character ? "active" : "",
+              ),
+            )
+            .join("") +
+          "<p>Đã thắng " +
+          d.wins.length +
+          '/10 Boss · Tiến độ lưu trên trình duyệt này.</p><small>HANZI NINJA 3.0</small><section><h2>Sao lưu tiến độ</h2><p>Lưu tệp JSON vào Tệp trước khi đổi máy hoặc xóa dữ liệu trang web.</p><button onclick="backup()">Tải bản sao lưu</button><p>Khôi phục từ bản sao lưu</p><input aria-label="Khôi phục" type=file accept=".json" onchange="restore(this.files[0])"></section>',
+        4,
+      );
+    }
+    function arena() {
+      page(
+        `<small>BÀI ${d.u + 1} · ${units[d.u][0]}</small><section class=center><div class=han>${beasts[d.u]}</div><h1>${bosses[d.u]}</h1><p>Đúng 5 câu trước khi sai 3 lần. Thắng lần đầu nhận thêm 50 XP.</p></section>` +
+          B("Vào trận", "start(2)", "cta") +
+          B("Luyện trắc nghiệm", "start(1)") +
+          B("Chọn bài khác", "home()"),
+        2,
+      );
+    }
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function start(m) {
+      round = {
+        m,
+        list:
+          m === 6
+            ? shuffle(due()).slice(0, 10)
+            : shuffle(m === 3 ? [...d.wrong] : ids(d.u)),
+        k: 0,
+        right: 0,
+        miss: 0,
+      };
+      question();
+    }
+    function question() {
+      let r = round,
+        i = r.list[r.k],
+        u = Math.floor(i / 15);
+      r.lock = false;
+      let choices = shuffle([
+        i,
+        ...shuffle(
+          ids(u).filter(
+            (n) => n !== i && (r.m !== 5 || words[n][1] !== words[i][1]),
+          ),
+        ).slice(0, 3),
+      ]);
+      page(
+        (r.m === 2
+          ? `<div class="row fight"><div>${names[d.character]} · ${3 - r.miss} ♥${bar(3 - r.miss, 3)}</div><div class=enemy>${bosses[u]} · ${5 - r.right} ♥${bar(5 - r.right, 5)}</div></div><div class="row fight"><img id=player src=icon-192.png alt=Ninja><b>VS</b><span id=enemy style="font-size:44px">${beasts[u]}</span></div>`
+          : "<h2>Câu " + (r.k + 1) + " / " + r.list.length + "</h2>") +
+          (r.m === 5
+            ? listening(i)
+            : `<section class=center><small>Chọn nghĩa tiếng Việt</small><div class=han>${words[i][0]}</div><div class=pin>${words[i][1]}</div>${B("▷ Nghe", "speak(" + i + ")")}</section>`) +
+          `<div class=grid>${choices.map((n) => B(words[n][2], "answer(" + n + ")", "opt o" + n)).join("")}</div><div id=result role=status></div>`,
+        r.m,
+      );
+    }
+    function answer(n) {
+      let r = round;
+      if (r.lock) return;
+      r.lock = true;
+      save();
+      let i = r.list[r.k],
+        ok = n === i,
+        bonus = 0;
+      practice();
+      schedule(i, ok);
+      if (r.m === 5) $("hint").open = true;
+      if (ok) {
+        r.right++;
+        d.xp += 5;
+        d.wrong = d.wrong.filter((x) => x !== i);
+        if (!d.today.includes(i)) {
+          d.today.push(i);
+          if (d.today.length === 5) {
+            bonus = 20;
+            d.xp += 20;
+          }
+        }
+      } else {
+        r.miss++;
+        if (!d.wrong.includes(i)) d.wrong.push(i);
+        document.querySelector(".o" + n).classList.add("bad");
+      }
+      document.querySelector(".o" + i).classList.add("good");
+      if (r.m === 2) {
+        $(ok ? "enemy" : "player").classList.add("hit");
+        let h = document.querySelectorAll(".fight>div");
+        h[0].innerHTML =
+          names[d.character] + " · " + (3 - r.miss) + " ♥" + bar(3 - r.miss, 3);
+        h[1].innerHTML =
+          bosses[d.u] + " · " + (5 - r.right) + " ♥" + bar(5 - r.right, 5);
+      }
+      r.k++;
+      r.end =
+        r.k === r.list.length || (r.m === 2 && (r.right === 5 || r.miss === 3));
+      if (r.m === 2 && r.right === 5 && !d.wins.includes(d.u)) {
+        d.wins.push(d.u);
+        d.xp += 50;
+        bonus += 50;
+      }
+      save();
+      $("result").innerHTML =
+        "<p>" +
+        (ok
+          ? "Đúng! +" + (5 + bonus) + " XP"
+          : "Đã lưu để ôn · " + words[i][0] + " = " + words[i][2]) +
+        "</p>" +
+        B(
+          r.end ? "Kết quả" : "Câu tiếp →",
+          r.end ? "finish()" : "question()",
+          "cta",
+        );
+      $("result").scrollIntoView({ block: "nearest" });
+    }
+    function finish() {
+      let r = round;
+      page(
+        "<section class=center><h1>" +
+          (r.m === 2
+            ? r.right === 5
+              ? "★ Chiến thắng"
+              : "Hết máu"
+            : "Hoàn thành") +
+          "</h1><p>Đúng " +
+          r.right +
+          "/" +
+          r.k +
+          " câu · " +
+          d.wrong.length +
+          " từ cần ôn</p></section>" +
+          B("Ôn từ sai", "review()") +
+          (r.m !== 3 && r.m !== 6 ? B("Chơi lại", "start(" + r.m + ")") : "") +
+          B("Về trang chủ", "home()", "cta"),
+        r.m,
+      );
+    }
+    const phrases = `你/好|Nǐ hǎo|Xin chào
+你/好/吗|Nǐ hǎo ma|Bạn khỏe không？
+我/很/好|Wǒ hěn hǎo|Tôi rất khỏe
+你/叫/什么/名字|Nǐ jiào shénme míngzi|Bạn tên gì？
+你/是/哪国/人|Nǐ shì nǎ guó rén|Bạn là người nước nào？
+我/是/越南人|Wǒ shì Yuènán rén|Tôi là người Việt Nam
+我/想/喝/水|Wǒ xiǎng hē shuǐ|Tôi muốn uống nước
+你/喜欢/喝/茶/吗|Nǐ xǐhuan hē chá ma|Bạn thích uống trà không？
+我/不/想/吃/米饭|Wǒ bù xiǎng chī mǐfàn|Tôi không muốn ăn cơm
+我/有/三/个/苹果|Wǒ yǒu sān ge píngguǒ|Tôi có ba quả táo
+你/有/多少/钱|Nǐ yǒu duōshao qián|Bạn có bao nhiêu tiền？
+我/买/两/个/杯子|Wǒ mǎi liǎng ge bēizi|Tôi mua hai cái cốc
+你/有/哥哥/吗|Nǐ yǒu gēge ma|Bạn có anh trai không？
+我/没有/妹妹|Wǒ méiyǒu mèimei|Tôi không có em gái
+你/女儿/几/岁|Nǐ nǚ’ér jǐ suì|Con gái bạn mấy tuổi？
+现在/几/点|Xiànzài jǐ diǎn|Bây giờ là mấy giờ？
+今天/星期/几|Jīntiān xīngqī jǐ|Hôm nay là thứ mấy？
+明天/上午/见|Míngtiān shàngwǔ jiàn|Hẹn gặp sáng mai
+你/去/哪儿|Nǐ qù nǎr|Bạn đi đâu？
+我/坐/出租车/回家|Wǒ zuò chūzūchē huí jiā|Tôi về nhà bằng taxi
+车站/在/前面|Chēzhàn zài qiánmiàn|Bến xe ở phía trước
+我/学习/汉语|Wǒ xuéxí Hànyǔ|Tôi học tiếng Trung
+你/会/说/汉语/吗|Nǐ huì shuō Hànyǔ ma|Bạn biết nói tiếng Trung không？
+我/在/学校/工作|Wǒ zài xuéxiào gōngzuò|Tôi làm việc ở trường
+这个/多少/钱|Zhège duōshao qián|Cái này bao nhiêu tiền？
+那个/太/贵/了|Nàge tài guì le|Cái kia đắt quá
+我/想/买/衣服|Wǒ xiǎng mǎi yīfu|Tôi muốn mua quần áo
+今天/天气/怎么样|Jīntiān tiānqì zěnmeyàng|Thời tiết hôm nay thế nào？
+我/想/睡觉|Wǒ xiǎng shuìjiào|Tôi muốn ngủ
+请/给/我/打电话|Qǐng gěi wǒ dǎ diànhuà|Hãy gọi điện cho tôi`
+      .split("\n")
+      .map((s) => s.split("|"));
+    const dateId = () => {
+      let t = new Date();
+      return Math.floor(
+        Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 86400000,
+      );
+    };
+    d.plan ??= {};
+    d.sent ??= [];
+    d.days ??= [];
+    function schedule(i, correct) {
+      let level = correct ? Math.min(4, (d.plan[i]?.level ?? -1) + 1) : -1;
+      d.plan[i] = {
+        level,
+        due: dateId() + (correct ? [1, 3, 7, 14, 30][level] : 0),
+      };
+    }
+    d.learned.forEach((i) => {
+      if (!d.plan[i]) d.plan[i] = { level: -1, due: dateId() };
+    });
+    function due() {
+      return words
+        .map((_, i) => i)
+        .filter((i) => d.plan[i]?.due <= dateId() && !d.wrong.includes(i));
+    }
+    function practice() {
+      d.days = [...new Set([...d.days, dateId()])].slice(-365);
+    }
+    function streak() {
+      let n = 0,
+        a = dateId();
+      if (!d.days.includes(a)) a--;
+      while (d.days.includes(a--)) n++;
+      return n;
+    }
+    function review() {
+      let q = due();
+      page(
+        `<h1>Ôn tập</h1><p>Mỗi lần trả lời đúng, lần ôn tiếp theo sẽ cách 1, 3, 7, 14 rồi 30 ngày. Từ sai được đưa vào ôn ngay.</p><section><h2>Đến hạn · ${q.length} từ</h2>${q.length ? B("Ôn " + Math.min(10, q.length) + " từ", "start(6)", "cta") : "Đã ôn xong các từ đến hạn."}</section><h2>Từ trả lời sai · ${d.wrong.length}</h2>` +
+          (d.wrong.length
+            ? B("Sửa lỗi", "start(3)", "cta") +
+              d.wrong
+                .map((i) => B(words[i].join(" · "), "speak(" + i + ")"))
+                .join("")
+            : B("Luyện trắc nghiệm", "start(1)")),
+        3,
+      );
+    }
+    let idx, parts, pool, picked, checked;
+    function build(j = d.u * 3) {
+      idx = j;
+      parts = phrases[j][0].split("/");
+      pool = shuffle(parts.map((_, i) => i));
+      if (pool.every((x, i) => x === i)) pool.push(pool.shift());
+      picked = [];
+      checked = false;
+      draw();
+    }
+    function sentence() {
+      return parts.join("") + (phrases[idx][2].endsWith("？") ? "？" : "。");
+    }
+    function draw() {
+      let [, py, v] = phrases[idx],
+        complete = picked.length === parts.length,
+        ok = picked.map((i) => parts[i]).join("") === parts.join("");
+      let chips = (list, t) =>
+        list.map((i) => B(parts[i], "togglePart(" + i + ")", t)).join("");
+      page(
+        `<div class=row><h2>Ghép câu</h2><small>${units[d.u][0]} · ${(idx % 3) + 1}/3</small></div><section><small>Chạm vào từng từ theo thứ tự</small><h2>${v.replace("？", "?")}</h2><div class=tray>${chips(picked, "picked") || "<small>Câu của bạn…</small>"}</div><div class=bank>${chips(
+          pool.filter((i) => !picked.includes(i)),
+          "chip",
+        )}</div></section>` +
+          (checked
+            ? `<section><b class="${ok ? "good" : "bad"}">${ok ? "Chính xác!" : "Thử lại theo câu mẫu"}</b><h2>${sentence()}</h2><p>${py}</p></section>`
+            : "") +
+          (checked && ok
+            ? B(
+                idx % 3 === 2 ? "Xong · Về trang chủ" : "Câu tiếp theo →",
+                idx % 3 === 2 ? "home()" : "build(idx+1)",
+                "cta",
+              )
+            : complete
+              ? B(
+                  checked ? "Làm lại" : "Kiểm tra",
+                  checked ? "build(idx)" : "grade()",
+                  "cta",
+                )
+              : "<p>Chạm lại một từ để bỏ chọn.</p>") +
+          "<div class=row>" +
+          B("▷ Nghe mẫu", "say(sentence())") +
+          B("▷ Nghe chậm", "say(sentence(),.55)") +
+          "</div>" +
+          B("Danh sách câu", "phraseList()"),
+        1,
+      );
+    }
+    function togglePart(i) {
+      if (checked) return;
+      if (picked.includes(i)) picked = picked.filter((x) => x !== i);
+      else picked.push(i);
+      draw();
+    }
+    function grade() {
+      checked = true;
+      if (picked.map((i) => parts[i]).join("") === parts.join("")) {
+        practice();
+        if (!d.sent.includes(idx)) {
+          d.sent.push(idx);
+          d.xp += 15;
+        }
+      }
+      draw();
+    }
+    function phraseList() {
+      page(
+        "<h1>" +
+          units[d.u][0] +
+          "</h1><p>Ghép đúng mỗi câu lần đầu để nhận 15 XP.</p>" +
+          [0, 1, 2]
+            .map((k) => {
+              let j = 3 * d.u + k;
+              return B(
+                (d.sent.includes(j) ? "✓ " : "") +
+                  phrases[j][2].replace("？", "?"),
+                "build(" + j + ")",
+              );
+            })
+            .join("") +
+          B("Đổi chủ đề", "home()"),
+        1,
+      );
+    }
+    function listening(i) {
+      return `<section class=center><small>Nghe và chọn nghĩa</small><div class=wave>▂ ▅ ▇ ▃ ▆ ▂</div><div class=row>${B("▷ Nghe", "speak(" + i + ")", "cta") + B("Nghe chậm", "say(words[" + i + "][0],.52)")}</div><details id=hint><summary>Gợi ý chữ Hán</summary><h2>${words[i][0]} · ${words[i][1]}</h2></details></section>`;
+    }
+    function backup() {
+      save();
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify({ format: "HN2", data: d })], {
+          type: "application/json",
+        }),
+      );
+      a.download = "Hanzi-" + dateId() + ".json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    }
+    async function restore(file) {
+      if (!file) return;
+      try {
+        if (file.size > 150000) throw Error();
+        const { format, data: x } = JSON.parse(await file.text()),
+          valid = (i, m) => Number.isSafeInteger(i) && i >= 0 && i < m;
+        if (
+          format !== "HN2" ||
+          !valid(x.u, 10) ||
+          !valid(x.pos, 15) ||
+          !valid(x.xp, 1e10) ||
+          !valid(x.character, 3) ||
+          typeof x.day !== "string"
+        )
+          throw Error();
+        for (let [k, m] of Object.entries({
+          learned: 150,
+          wrong: 150,
+          today: 650,
+          wins: 10,
+          days: 100000,
+          sent: 30,
+        }))
+          if (
+            !Array.isArray(x[k]) ||
+            !x[k].every((i) => valid(i, m)) ||
+            new Set(x[k]).size !== x[k].length
+          )
+            throw Error();
+        if (
+          !x.plan ||
+          Array.isArray(x.plan) ||
+          typeof x.plan !== "object" ||
+          !Object.entries(x.plan).every(
+            ([k, v]) =>
+              valid(+k, 150) && valid(v.due, 100000) && valid(v.level + 1, 6),
+          )
+        )
+          throw Error();
+        if (confirm("Thay tiến độ hiện tại bằng bản lưu " + x.xp + " XP?")) {
+          localStorage.setItem("hn-before-restore", JSON.stringify(d));
+          if (x.h !== undefined && !validH(x.h, valid)) throw Error();
+          d = x;
+          initH();
+          home();
+        }
+      } catch {
+        $("alertMsg").textContent =
+          "Không thể khôi phục. Kiểm tra tệp sao lưu Hanzi.";
+        scrollTo(0, 0);
+      }
+    }
+
+    const lex = [
+        ["爱", "ài", "yêu"],
+        ["八", "bā", "tám"],
+        ["爸爸", "bàba", "bố"],
+        ["吧", "ba", "nhé, đi (gợi ý)"],
+        ["白天", "báitiān", "ban ngày"],
+        ["百", "bǎi", "trăm"],
+        ["半", "bàn", "một nửa"],
+        ["包子", "bāozi", "bánh bao"],
+        ["杯子", "bēizi", "cốc"],
+        ["本", "běn", "quyển (lượng từ)"],
+        ["边", "biān", "phía, bên"],
+        ["病", "bìng", "bệnh"],
+        ["不", "bù", "không"],
+        ["不客气", "bú kèqi", "không có gì"],
+        ["不要", "búyào", "đừng, không muốn"],
+        ["菜", "cài", "món ăn, rau"],
+        ["茶", "chá", "trà"],
+        ["唱", "chàng", "hát"],
+        ["超市", "chāoshì", "siêu thị"],
+        ["车", "chē", "xe"],
+        ["吃", "chī", "ăn"],
+        ["出租车", "chūzūchē", "taxi"],
+        ["穿", "chuān", "mặc, mang"],
+        ["打电话", "dǎ diànhuà", "gọi điện"],
+        ["大", "dà", "lớn"],
+        ["大家", "dàjiā", "mọi người"],
+        ["大学", "dàxué", "đại học"],
+        ["大学生", "dàxuéshēng", "sinh viên"],
+        ["到", "dào", "đến"],
+        ["的", "de", "của (trợ từ)"],
+        ["第", "dì", "thứ (số thứ tự)"],
+        ["弟弟", "dìdi", "em trai"],
+        ["点", "diǎn", "giờ (thời điểm)"],
+        ["店", "diàn", "cửa hàng"],
+        ["电话", "diànhuà", "điện thoại"],
+        ["电脑", "diànnǎo", "máy tính"],
+        ["电视", "diànshì", "tivi"],
+        ["电影", "diànyǐng", "phim"],
+        ["电影院", "diànyǐngyuàn", "rạp phim"],
+        ["东西", "dōngxi", "đồ vật"],
+        ["都", "dōu", "đều"],
+        ["读", "dú", "đọc"],
+        ["读书", "dúshū", "đọc sách, đi học"],
+        ["对", "duì", "đúng"],
+        ["对不起", "duìbuqǐ", "xin lỗi"],
+        ["多", "duō", "nhiều"],
+        ["多少", "duōshao", "bao nhiêu"],
+        ["儿子", "érzi", "con trai"],
+        ["二", "èr", "hai"],
+        ["饭", "fàn", "cơm, bữa ăn"],
+        ["饭店", "fàndiàn", "nhà hàng, khách sạn"],
+        ["房间", "fángjiān", "phòng"],
+        ["非常", "fēicháng", "rất, vô cùng"],
+        ["飞机", "fēijī", "máy bay"],
+        ["分", "fēn", "phút, điểm"],
+        ["分钟", "fēnzhōng", "phút (khoảng thời gian)"],
+        ["高兴", "gāoxìng", "vui"],
+        ["歌", "gē", "bài hát"],
+        ["哥哥", "gēge", "anh trai"],
+        ["个", "gè", "cái (lượng từ chung)"],
+        ["给", "gěi", "cho"],
+        ["公司", "gōngsī", "công ty"],
+        ["工作", "gōngzuò", "làm việc, công việc"],
+        ["狗", "gǒu", "chó"],
+        ["贵", "guì", "đắt"],
+        ["国", "guó", "quốc gia"],
+        ["还", "hái", "vẫn, còn"],
+        ["孩子", "háizi", "trẻ con, con cái"],
+        ["汉语", "Hànyǔ", "tiếng Trung"],
+        ["汉字", "Hànzì", "chữ Hán"],
+        ["好", "hǎo", "tốt, khỏe"],
+        ["好吃", "hǎochī", "ngon (đồ ăn)"],
+        ["好看", "hǎokàn", "đẹp, hay (phim)"],
+        ["好听", "hǎotīng", "hay, êm tai"],
+        ["好玩儿", "hǎowánr", "thú vị, vui chơi"],
+        ["号", "hào", "số, ngày trong tháng"],
+        ["喝", "hē", "uống"],
+        ["和", "hé", "và, cùng"],
+        ["很", "hěn", "rất"],
+        ["后", "hòu", "sau"],
+        ["回", "huí", "trở về"],
+        ["会", "huì", "biết làm, sẽ"],
+        ["火车", "huǒchē", "tàu hỏa"],
+        ["鸡蛋", "jīdàn", "trứng gà"],
+        ["几", "jǐ", "mấy"],
+        ["家", "jiā", "nhà, gia đình"],
+        ["家人", "jiārén", "người nhà"],
+        ["见", "jiàn", "gặp"],
+        ["件", "jiàn", "chiếc (quần áo)"],
+        ["饺子", "jiǎozi", "sủi cảo"],
+        ["叫", "jiào", "gọi, tên là"],
+        ["姐姐", "jiějie", "chị gái"],
+        ["今年", "jīnnián", "năm nay"],
+        ["今天", "jīntiān", "hôm nay"],
+        ["九", "jiǔ", "chín"],
+        ["觉得", "juéde", "cảm thấy, cho rằng"],
+        ["开", "kāi", "mở, bật"],
+        ["开车", "kāichē", "lái xe"],
+        ["看", "kàn", "xem, nhìn"],
+        ["看病", "kànbìng", "khám bệnh"],
+        ["看见", "kànjiàn", "nhìn thấy"],
+        ["可以", "kěyǐ", "có thể, được phép"],
+        ["课", "kè", "tiết học, bài học"],
+        ["口", "kǒu", "miệng, khẩu (đếm người)"],
+        ["块", "kuài", "đồng (khẩu ngữ), miếng"],
+        ["来", "lái", "đến đây"],
+        ["老师", "lǎoshī", "giáo viên"],
+        ["了", "le", "rồi (trợ từ)"],
+        ["冷", "lěng", "lạnh"],
+        ["里", "lǐ", "trong"],
+        ["两", "liǎng", "hai (trước lượng từ)"],
+        ["零", "líng", "không (số 0)"],
+        ["六", "liù", "sáu"],
+        ["妈妈", "māma", "mẹ"],
+        ["吗", "ma", "trợ từ hỏi có không"],
+        ["买", "mǎi", "mua"],
+        ["卖", "mài", "bán"],
+        ["忙", "máng", "bận"],
+        ["猫", "māo", "mèo"],
+        ["没关系", "méi guānxi", "không sao"],
+        ["没事", "méishì", "không có chuyện gì"],
+        ["没有", "méiyǒu", "không có, chưa"],
+        ["妹妹", "mèimei", "em gái"],
+        ["们", "men", "hậu tố số nhiều"],
+        ["米饭", "mǐfàn", "cơm chín"],
+        ["面包", "miànbāo", "bánh mì"],
+        ["面条儿", "miàntiáor", "mì sợi"],
+        ["明年", "míngnián", "năm sau"],
+        ["明天", "míngtiān", "ngày mai"],
+        ["名字", "míngzi", "tên"],
+        ["哪", "nǎ", "nào"],
+        ["哪个", "nǎge", "cái nào"],
+        ["哪里", "nǎlǐ", "ở đâu"],
+        ["哪儿", "nǎr", "chỗ nào"],
+        ["哪些", "nǎxiē", "những cái nào"],
+        ["那", "nà", "kia, đó"],
+        ["那边", "nàbiān", "phía kia"],
+        ["那个", "nàge", "cái kia"],
+        ["那里", "nàlǐ", "ở đó"],
+        ["那儿", "nàr", "chỗ kia"],
+        ["那些", "nàxiē", "những cái kia"],
+        ["男", "nán", "nam"],
+        ["男朋友", "nánpéngyou", "bạn trai"],
+        ["呢", "ne", "còn … thì sao"],
+        ["能", "néng", "có khả năng"],
+        ["你", "nǐ", "bạn"],
+        ["你好", "nǐ hǎo", "xin chào"],
+        ["你们", "nǐmen", "các bạn"],
+        ["年", "nián", "năm"],
+        ["您", "nín", "bạn (kính ngữ)"],
+        ["牛奶", "niúnǎi", "sữa bò"],
+        ["女", "nǚ", "nữ"],
+        ["女儿", "nǚ’ér", "con gái"],
+        ["女朋友", "nǚpéngyou", "bạn gái"],
+        ["女士", "nǚshì", "quý cô, bà"],
+        ["朋友", "péngyou", "bạn bè"],
+        ["便宜", "piányi", "rẻ"],
+        ["漂亮", "piàoliang", "xinh đẹp"],
+        ["苹果", "píngguǒ", "táo"],
+        ["七", "qī", "bảy"],
+        ["起床", "qǐchuáng", "thức dậy"],
+        ["千", "qiān", "nghìn"],
+        ["前", "qián", "trước"],
+        ["钱", "qián", "tiền"],
+        ["请", "qǐng", "mời, xin"],
+        ["请问", "qǐngwèn", "xin hỏi"],
+        ["去", "qù", "đi"],
+        ["去年", "qùnián", "năm ngoái"],
+        ["热", "rè", "nóng"],
+        ["人", "rén", "người"],
+        ["认识", "rènshi", "quen biết"],
+        ["日", "rì", "ngày (văn viết)"],
+        ["三", "sān", "ba"],
+        ["商店", "shāngdiàn", "cửa hiệu"],
+        ["上", "shàng", "trên, lên"],
+        ["上班", "shàngbān", "đi làm"],
+        ["上课", "shàngkè", "vào học, lên lớp"],
+        ["上午", "shàngwǔ", "buổi sáng"],
+        ["上学", "shàngxué", "đi học"],
+        ["少", "shǎo", "ít"],
+        ["谁", "shéi/shuí", "ai"],
+        ["什么", "shénme", "cái gì"],
+        ["生病", "shēngbìng", "bị bệnh"],
+        ["十", "shí", "mười"],
+        ["时候", "shíhou", "lúc"],
+        ["时间", "shíjiān", "thời gian"],
+        ["事", "shì", "việc"],
+        ["是", "shì", "là"],
+        ["手机", "shǒujī", "điện thoại di động"],
+        ["书", "shū", "sách"],
+        ["书店", "shūdiàn", "hiệu sách"],
+        ["水", "shuǐ", "nước"],
+        ["水果", "shuǐguǒ", "trái cây"],
+        ["睡", "shuì", "ngủ"],
+        ["睡觉", "shuìjiào", "đi ngủ"],
+        ["说", "shuō", "nói"],
+        ["说话", "shuōhuà", "nói chuyện"],
+        ["四", "sì", "bốn"],
+        ["岁", "suì", "tuổi"],
+        ["他", "tā", "anh ấy"],
+        ["它", "tā", "nó"],
+        ["她", "tā", "cô ấy"],
+        ["他们", "tāmen", "họ"],
+        ["它们", "tāmen", "chúng (vật)"],
+        ["她们", "tāmen", "họ (nữ)"],
+        ["太", "tài", "quá"],
+        ["天", "tiān", "ngày, trời"],
+        ["天气", "tiānqì", "thời tiết"],
+        ["听", "tīng", "nghe"],
+        ["听见", "tīngjiàn", "nghe thấy"],
+        ["同学", "tóngxué", "bạn học"],
+        ["外", "wài", "ngoài"],
+        ["外边", "wàibian", "bên ngoài"],
+        ["玩", "wán", "chơi"],
+        ["晚", "wǎn", "muộn, tối"],
+        ["晚饭", "wǎnfàn", "bữa tối"],
+        ["晚上", "wǎnshang", "buổi tối"],
+        ["喂", "wèi", "a lô"],
+        ["问", "wèn", "hỏi"],
+        ["问题", "wèntí", "câu hỏi, vấn đề"],
+        ["我", "wǒ", "tôi"],
+        ["我们", "wǒmen", "chúng tôi"],
+        ["五", "wǔ", "năm (số 5)"],
+        ["午饭", "wǔfàn", "bữa trưa"],
+        ["喜欢", "xǐhuan", "thích"],
+        ["下", "xià", "dưới, xuống"],
+        ["下雨", "xià yǔ", "mưa (trời mưa)"],
+        ["下班", "xiàbān", "tan ca"],
+        ["下课", "xiàkè", "tan học, hết tiết"],
+        ["下午", "xiàwǔ", "buổi chiều"],
+        ["先生", "xiānsheng", "ông, ngài"],
+        ["现在", "xiànzài", "bây giờ"],
+        ["想", "xiǎng", "muốn, nghĩ, nhớ"],
+        ["小", "xiǎo", "nhỏ"],
+        ["小朋友", "xiǎopéngyǒu", "trẻ nhỏ"],
+        ["小时", "xiǎoshí", "giờ (khoảng thời gian)"],
+        ["小学", "xiǎoxué", "tiểu học"],
+        ["小学生", "xiǎoxuéshēng", "học sinh tiểu học"],
+        ["些", "xiē", "một số (lượng từ)"],
+        ["写", "xiě", "viết"],
+        ["谢谢", "xièxie", "cảm ơn"],
+        ["新", "xīn", "mới"],
+        ["星期", "xīngqī", "tuần, thứ"],
+        ["星期日", "xīngqīrì", "chủ nhật"],
+        ["星期天", "xīngqītiān", "ngày chủ nhật"],
+        ["休息", "xiūxi", "nghỉ ngơi"],
+        ["学", "xué", "học"],
+        ["学生", "xuéshēng", "học sinh"],
+        ["学习", "xuéxí", "học tập"],
+        ["学校", "xuéxiào", "trường học"],
+        ["雪", "xuě", "tuyết"],
+        ["要", "yào", "muốn, cần"],
+        ["也", "yě", "cũng"],
+        ["一", "yī", "một"],
+        ["衣服", "yīfu", "quần áo"],
+        ["医生", "yīshēng", "bác sĩ"],
+        ["医院", "yīyuàn", "bệnh viện"],
+        ["一半", "yíbàn", "một nửa"],
+        ["一下", "yíxià", "một lát, thử"],
+        ["椅子", "yǐzi", "ghế"],
+        ["一点儿", "yìdiǎnr", "một chút"],
+        ["一些", "yìxiē", "một vài"],
+        ["有", "yǒu", "có"],
+        ["有的", "yǒude", "một số (trong nhóm)"],
+        ["有点儿", "yǒudiǎnr", "hơi, có chút"],
+        ["有些", "yǒuxiē", "một số, hơi"],
+        ["雨", "yǔ", "mưa (danh từ)"],
+        ["元", "yuán", "đồng (đơn vị tiền)"],
+        ["月", "yuè", "tháng, trăng"],
+        ["再", "zài", "lại, nữa"],
+        ["在", "zài", "ở, đang"],
+        ["再见", "zàijiàn", "tạm biệt"],
+        ["早", "zǎo", "sớm"],
+        ["早饭", "zǎofàn", "bữa sáng"],
+        ["早上", "zǎoshang", "sáng sớm"],
+        ["怎么", "zěnme", "thế nào, làm sao"],
+        ["怎么样", "zěnmeyàng", "như thế nào"],
+        ["找", "zhǎo", "tìm"],
+        ["这", "zhè", "này"],
+        ["这边", "zhèbiān", "phía này"],
+        ["这个", "zhège", "cái này"],
+        ["这里", "zhèlǐ", "ở đây"],
+        ["这儿", "zhèr", "chỗ này"],
+        ["这些", "zhèxiē", "những cái này"],
+        ["真", "zhēn", "thật sự"],
+        ["正在", "zhèngzài", "đang"],
+        ["只", "zhī", "con (lượng từ)"],
+        ["知道", "zhīdào", "biết"],
+        ["中国", "Zhōngguó", "Trung Quốc"],
+        ["中文", "Zhōngwén", "tiếng Trung, chữ Trung"],
+        ["中午", "zhōngwǔ", "buổi trưa"],
+        ["中学", "zhōngxué", "trường trung học"],
+        ["中学生", "zhōngxuéshēng", "học sinh trung học"],
+        ["住", "zhù", "ở, cư trú"],
+        ["桌子", "zhuōzi", "bàn"],
+        ["字", "zì", "chữ"],
+        ["昨天", "zuótiān", "hôm qua"],
+        ["坐", "zuò", "ngồi"],
+        ["做", "zuò", "làm"],
+        ["做饭", "zuò fàn", "nấu cơm"],
+        ["啊", "a", "à, nhé (trợ từ)"],
+        ["爱好", "àihào", "sở thích"],
+        ["白色", "báisè", "màu trắng"],
+        ["班", "bān", "lớp, ca"],
+        ["帮", "bāng", "giúp"],
+        ["帮忙", "bāngmáng", "giúp đỡ"],
+        ["包", "bāo", "túi, gói"],
+        ["本子", "běnzi", "vở"],
+        ["比", "bǐ", "so với"],
+        ["笔", "bǐ", "bút"],
+        ["别", "bié", "đừng"],
+        ["不错", "búcuò", "khá tốt"],
+        ["不好意思", "bù hǎoyìsi", "ngại quá, xin lỗi"],
+        ["长", "cháng", "dài"],
+        ["车站", "chēzhàn", "bến xe"],
+        ["出", "chū", "ra"],
+        ["出国", "chūguó", "ra nước ngoài"],
+        ["出来", "chūlái", "ra đây"],
+        ["出门", "chūmén", "ra khỏi nhà"],
+        ["出去", "chūqù", "ra ngoài"],
+        ["床", "chuáng", "giường"],
+        ["词", "cí", "từ ngữ"],
+        ["次", "cì", "lần"],
+        ["从", "cóng", "từ (điểm bắt đầu)"],
+        ["从小", "cóngxiǎo", "từ nhỏ"],
+        ["错", "cuò", "sai"],
+        ["打", "dǎ", "đánh, chơi (bóng)"],
+        ["打车", "dǎchē", "bắt taxi"],
+        ["打开", "dǎkāi", "mở ra"],
+        ["但", "dàn", "nhưng"],
+        ["但是", "dànshì", "nhưng mà"],
+        ["得", "de", "trợ từ bổ ngữ sau động từ"],
+        ["地", "de", "trợ từ trạng ngữ trước động từ"],
+        ["等", "děng", "đợi"],
+        ["地铁", "dìtiě", "tàu điện ngầm"],
+        ["点", "diǎn", "gọi món, chọn"],
+        ["懂", "dǒng", "hiểu"],
+        ["动", "dòng", "chuyển động"],
+        ["饭馆", "fànguǎn", "quán ăn"],
+        ["飞", "fēi", "bay"],
+        ["高", "gāo", "cao"],
+        ["高中", "gāozhōng", "trung học phổ thông"],
+        ["告诉", "gàosu", "nói cho biết"],
+        ["个子", "gèzi", "vóc dáng, chiều cao"],
+        ["跟", "gēn", "với, theo"],
+        ["公交车", "gōngjiāochē", "xe buýt"],
+        ["过", "guò", "đi qua, trải qua"],
+        ["过来", "guòlái", "qua đây"],
+        ["过年", "guònián", "đón Tết"],
+        ["过去", "guòqù", "đi qua đó"],
+        ["过", "guo", "đã từng (trợ từ)"],
+        ["还是", "háishi", "hay là, vẫn"],
+        ["黑色", "hēisè", "màu đen"],
+        ["红茶", "hóngchá", "trà đen"],
+        ["红色", "hóngsè", "màu đỏ"],
+        ["后面", "hòumiàn", "phía sau"],
+        ["花", "huā", "tiêu tốn"],
+        ["花", "huā", "hoa"],
+        ["画", "huà", "vẽ, tranh"],
+        ["坏", "huài", "hỏng, xấu"],
+        ["回来", "huílái", "về đây"],
+        ["回去", "huíqù", "về đó"],
+        ["机场", "jīchǎng", "sân bay"],
+        ["机票", "jīpiào", "vé máy bay"],
+        ["记得", "jìde", "nhớ"],
+        ["间", "jiān", "gian (lượng từ)"],
+        ["教", "jiāo", "dạy"],
+        ["教室", "jiàoshì", "phòng học"],
+        ["介绍", "jièshào", "giới thiệu"],
+        ["进", "jìn", "vào"],
+        ["近", "jìn", "gần"],
+        ["进来", "jìnlái", "vào đây"],
+        ["进去", "jìnqù", "vào đó"],
+        ["经常", "jīngcháng", "thường xuyên"],
+        ["酒店", "jiǔdiàn", "khách sạn"],
+        ["就", "jiù", "liền, thì"],
+        ["咖啡", "kāfēi", "cà phê"],
+        ["开始", "kāishǐ", "bắt đầu"],
+        ["开学", "kāixué", "khai giảng"],
+        ["考", "kǎo", "thi"],
+        ["考试", "kǎoshì", "kỳ thi"],
+        ["可能", "kěnéng", "có thể, có lẽ"],
+        ["裤子", "kùzi", "quần"],
+        ["快", "kuài", "nhanh, sắp"],
+        ["快乐", "kuàilè", "vui vẻ"],
+        ["快要", "kuàiyào", "sắp sửa"],
+        ["篮球", "lánqiú", "bóng rổ"],
+        ["累", "lèi", "mệt"],
+        ["离", "lí", "cách (khoảng cách)"],
+        ["里面", "lǐmiàn", "bên trong"],
+        ["楼", "lóu", "tầng, tòa nhà"],
+        ["路", "lù", "đường"],
+        ["路上", "lùshang", "trên đường"],
+        ["旅游", "lǚyóu", "du lịch"],
+        ["绿茶", "lǜchá", "trà xanh"],
+        ["绿色", "lǜsè", "màu xanh lá"],
+        ["慢", "màn", "chậm"],
+        ["没意思", "méi yìsi", "chán, vô vị"],
+        ["每", "měi", "mỗi"],
+        ["门", "mén", "cửa"],
+        ["门口", "ménkǒu", "cổng, cửa ra vào"],
+        ["门票", "ménpiào", "vé vào cửa"],
+        ["面", "miàn", "phía (hậu tố chỉ vị trí)"],
+        ["名", "míng", "người (lượng từ)"],
+        ["拿", "ná", "cầm, lấy"],
+        ["那么", "nàme", "như thế, vậy thì"],
+        ["那样", "nàyàng", "như vậy"],
+        ["奶茶", "nǎichá", "trà sữa"],
+        ["奶奶", "nǎinai", "bà nội"],
+        ["男孩儿", "nánháir", "bé trai"],
+        ["鸟", "niǎo", "chim"],
+        ["女孩儿", "nǚháir", "bé gái"],
+        ["旁边", "pángbiān", "bên cạnh"],
+        ["跑", "pǎo", "chạy"],
+        ["跑步", "pǎobù", "chạy bộ"],
+        ["票", "piào", "vé"],
+        ["妻子", "qīzi", "vợ"],
+        ["起来", "qǐlái", "đứng dậy, lên"],
+        ["前面", "qiánmiàn", "phía trước"],
+        ["晴", "qíng", "trời quang"],
+        ["球", "qiú", "bóng"],
+        ["让", "ràng", "để, cho phép"],
+        ["肉", "ròu", "thịt"],
+        ["商场", "shāngchǎng", "trung tâm mua sắm"],
+        ["上来", "shànglái", "lên đây"],
+        ["上面", "shàngmiàn", "bên trên"],
+        ["上去", "shàngqù", "lên đó"],
+        ["上网", "shàngwǎng", "lên mạng"],
+        ["身体", "shēntǐ", "cơ thể, sức khỏe"],
+        ["生日", "shēngrì", "sinh nhật"],
+        ["时", "shí", "lúc, giờ"],
+        ["事情", "shìqing", "sự việc"],
+        ["手", "shǒu", "tay"],
+        ["手表", "shǒubiǎo", "đồng hồ đeo tay"],
+        ["书包", "shūbāo", "cặp sách"],
+        ["舒服", "shūfu", "thoải mái"],
+        ["送", "sòng", "tặng, tiễn"],
+        ["虽然", "suīrán", "mặc dù"],
+        ["所以", "suǒyǐ", "vì vậy"],
+        ["疼", "téng", "đau"],
+        ["踢", "tī", "đá bằng chân"],
+        ["题", "tí", "câu hỏi, đề bài"],
+        ["条", "tiáo", "chiếc (vật dài)"],
+        ["跳舞", "tiàowǔ", "nhảy múa"],
+        ["头", "tóu", "đầu"],
+        ["外国", "wàiguó", "nước ngoài"],
+        ["外面", "wàimiàn", "phía ngoài"],
+        ["完", "wán", "xong"],
+        ["万", "wàn", "vạn (10.000)"],
+        ["往", "wǎng", "về hướng"],
+        ["网上", "wǎngshang", "trên mạng"],
+        ["忘", "wàng", "quên"],
+        ["位", "wèi", "vị (lượng từ kính trọng)"],
+        ["为什么", "wèi shénme", "tại sao"],
+        ["希望", "xīwàng", "hy vọng"],
+        ["洗", "xǐ", "rửa, giặt"],
+        ["洗手间", "xǐshǒujiān", "nhà vệ sinh"],
+        ["下来", "xiàlái", "xuống đây"],
+        ["下面", "xiàmiàn", "bên dưới"],
+        ["下去", "xiàqù", "xuống đó"],
+        ["小孩儿", "xiǎoháir", "trẻ nhỏ"],
+        ["小时候", "xiǎoshíhou", "lúc nhỏ"],
+        ["笑", "xiào", "cười"],
+        ["姓", "xìng", "họ, mang họ"],
+        ["姓名", "xìngmíng", "họ tên"],
+        ["颜色", "yánsè", "màu sắc"],
+        ["眼睛", "yǎnjing", "mắt"],
+        ["药", "yào", "thuốc"],
+        ["药店", "yàodiàn", "hiệu thuốc"],
+        ["爷爷", "yéye", "ông nội"],
+        ["一会儿", "yíhuìr", "một lát"],
+        ["已经", "yǐjīng", "đã"],
+        ["一起", "yìqǐ", "cùng nhau"],
+        ["意思", "yìsi", "ý nghĩa"],
+        ["阴", "yīn", "trời âm u"],
+        ["因为", "yīnwèi", "bởi vì"],
+        ["游", "yóu", "bơi"],
+        ["游泳", "yóuyǒng", "bơi lội"],
+        ["有意思", "yǒu yìsi", "thú vị"],
+        ["有时", "yǒushí", "đôi khi"],
+        ["右", "yòu", "phải (hướng)"],
+        ["右边", "yòubian", "bên phải"],
+        ["鱼", "yú", "cá"],
+        ["远", "yuǎn", "xa"],
+        ["运动", "yùndòng", "vận động, thể thao"],
+        ["站", "zhàn", "trạm"],
+        ["丈夫", "zhàngfu", "chồng"],
+        ["这么", "zhème", "như thế này"],
+        ["这样", "zhèyàng", "như vậy, thế này"],
+        ["着", "zhe", "đang, trạng thái tiếp diễn"],
+        ["正", "zhèng", "đúng lúc, đang"],
+        ["周", "zhōu", "tuần"],
+        ["准备", "zhǔnbèi", "chuẩn bị"],
+        ["自己", "zìjǐ", "bản thân"],
+        ["走", "zǒu", "đi, rời đi"],
+        ["走路", "zǒulù", "đi bộ"],
+        ["足球", "zúqiú", "bóng đá"],
+        ["最", "zuì", "nhất"],
+        ["左", "zuǒ", "trái (hướng)"],
+        ["左边", "zuǒbian", "bên trái"],
+      ],
+      rules = [
+        [
+          "是 • Giới thiệu",
+          "Đặt 是 giữa chủ ngữ và danh từ để nói ai là ai.",
+          "我/是/学生",
+          "Tôi là học sinh",
+          "是",
+          "在",
+          "有",
+          "wǒ shì xué shēng",
+        ],
+        [
+          "吗 • Hỏi có hay không",
+          "Đặt 吗 ở cuối câu kể để tạo câu hỏi.",
+          "你/喜欢/喝茶/吗？",
+          "Bạn có thích uống trà không？",
+          "吗",
+          "很",
+          "的",
+          "nǐ xǐ huan hē chá ma ？",
+        ],
+        [
+          "很 • Miêu tả",
+          "Đặt 很 trước tính từ. Khi miêu tả trung tính, 很 có thể đọc nhẹ.",
+          "今天/很/冷",
+          "Hôm nay trời lạnh",
+          "很",
+          "是",
+          "有",
+          "jīn tiān hěn lěng",
+        ],
+        [
+          "不 • Phủ định",
+          "Đặt 不 trước động từ để phủ định ý muốn hoặc thói quen.",
+          "我/不/想/去",
+          "Tôi không muốn đi",
+          "不",
+          "的",
+          "吗",
+          "wǒ bù xiǎng qù",
+        ],
+        [
+          "的 • Sở hữu",
+          "Chủ sở hữu đứng trước 的, đồ vật đứng sau.",
+          "这是/我/的/书",
+          "Đây là sách của tôi",
+          "的",
+          "吗",
+          "几",
+          "zhè shì wǒ de shū",
+        ],
+        [
+          "有 • Sở hữu",
+          "Dùng 有 để nói có ai hoặc có gì.",
+          "我/有/一个/弟弟",
+          "Tôi có một em trai",
+          "有",
+          "在",
+          "很",
+          "wǒ yǒu yí gè dì di",
+        ],
+        [
+          "在 • Vị trí",
+          "Đặt 在 trước địa điểm khi nói ai đang ở đâu.",
+          "老师/在/学校",
+          "Giáo viên ở trường",
+          "在",
+          "很",
+          "几",
+          "lǎo shī zài xué xiào",
+        ],
+        [
+          "几 • Số lượng",
+          "Dùng 几 trước lượng từ khi hỏi một số lượng nhỏ.",
+          "你/有/几/本书？",
+          "Bạn có mấy quyển sách？",
+          "几",
+          "谁",
+          "哪儿",
+          "nǐ yǒu jǐ běn shū ？",
+        ],
+        [
+          "两 • Đếm vật",
+          "Trước lượng từ như 个, thường dùng 两 để nói hai.",
+          "我/买/两/个/包子",
+          "Tôi mua hai cái bánh bao",
+          "两",
+          "很",
+          "的",
+          "wǒ mǎi liǎng gè bāo zǐ",
+        ],
+        [
+          "也 • Cũng",
+          "Đặt 也 sau chủ ngữ và trước động từ.",
+          "她/也/喜欢/唱歌",
+          "Cô ấy cũng thích hát",
+          "也",
+          "的",
+          "吗",
+          "tā yě xǐ huan chàng gē",
+        ],
+        [
+          "都 • Tất cả",
+          "Đặt 都 trước động từ để nói về cả nhóm.",
+          "我们/都/是/学生",
+          "Chúng tôi đều là học sinh",
+          "都",
+          "很",
+          "几",
+          "wǒ men dōu shì xué shēng",
+        ],
+        [
+          "正在 • Đang làm",
+          "Đặt 正在 trước hành động đang diễn ra.",
+          "他/正在/看书",
+          "Anh ấy đang đọc sách",
+          "正在",
+          "的",
+          "吗",
+          "tā zhèng zài kàn shū",
+        ],
+        [
+          "想 • Muốn",
+          "Động từ chỉ việc muốn làm đứng sau 想.",
+          "我/想/喝水",
+          "Tôi muốn uống nước",
+          "想",
+          "很",
+          "的",
+          "wǒ xiǎng hē shuǐ",
+        ],
+        [
+          "怎么 • Cách thức",
+          "Đặt 怎么 trước động từ để hỏi cách làm.",
+          "你/怎么/去/学校？",
+          "Bạn đi đến trường bằng cách nào？",
+          "怎么",
+          "什么",
+          "几",
+          "nǐ zěn me qù xué xiào ？",
+        ],
+        [
+          "了 • Hoàn thành",
+          "Sau động từ, 了 có thể cho biết hành động đã hoàn thành.",
+          "我/买/了/三本书",
+          "Tôi đã mua ba quyển sách",
+          "了",
+          "吗",
+          "很",
+          "wǒ mǎi le sān běn shū",
+        ],
+        [
+          "比 • So sánh",
+          "Dùng A + 比 + B + tính từ để nói A hơn B.",
+          "哥哥/比/我/高",
+          "Anh trai cao hơn tôi",
+          "比",
+          "很",
+          "的",
+          "gē ge bǐ wǒ gāo",
+        ],
+        [
+          "从 • Điểm xuất phát",
+          "Dùng 从 A 到 B để chỉ hành trình từ A đến B.",
+          "我/从/家/走到/学校",
+          "Tôi đi bộ từ nhà đến trường",
+          "从",
+          "比",
+          "很",
+          "wǒ cóng jiā zǒu dào xué xiào",
+        ],
+        [
+          "过 • Trải nghiệm",
+          "Đặt 过 sau động từ để nói đã từng làm gì.",
+          "我/去/过/中国",
+          "Tôi từng đến Trung Quốc",
+          "过",
+          "的",
+          "吗",
+          "wǒ qù guo zhōng guó",
+        ],
+        [
+          "得 • Mức độ",
+          "Dùng động từ + 得 + cụm miêu tả cách thực hiện.",
+          "她/跑/得/很快",
+          "Cô ấy chạy rất nhanh",
+          "得",
+          "地",
+          "的",
+          "tā pǎo de hěn kuài",
+        ],
+        [
+          "地 • Cách thức",
+          "Đặt 地 giữa từ miêu tả cách thức và động từ.",
+          "他/高兴/地/笑了",
+          "Anh ấy vui vẻ cười",
+          "地",
+          "得",
+          "的",
+          "tā gāo xìng de xiào le",
+        ],
+        [
+          "离 • Khoảng cách",
+          "Dùng A + 离 + B + 远 hoặc 近.",
+          "学校/离/我家/很近",
+          "Trường ở rất gần nhà tôi",
+          "离",
+          "比",
+          "从",
+          "xué xiào lí wǒ jiā hěn jìn",
+        ],
+        [
+          "还是 • Lựa chọn",
+          "Đặt 还是 giữa hai lựa chọn trong câu hỏi.",
+          "你/喝/茶/还是/咖啡？",
+          "Bạn uống trà hay cà phê？",
+          "还是",
+          "虽然",
+          "从",
+          "nǐ hē chá hái shì kā fēi ？",
+        ],
+        [
+          "因为 • Nguyên nhân",
+          "因为 nêu lý do, 所以 nêu kết quả.",
+          "因为/下雨，/所以/我/没去",
+          "Vì trời mưa nên tôi đã không đi",
+          "因为",
+          "虽然",
+          "还是",
+          "yīn wèi xià yǔ ， suǒ yǐ wǒ méi qù",
+        ],
+        [
+          "虽然 • Nhượng bộ",
+          "虽然 nêu hoàn cảnh, 但是 đưa ra ý tương phản.",
+          "虽然/很累，/但是/我/很快乐",
+          "Tuy mệt nhưng tôi rất vui",
+          "虽然",
+          "所以",
+          "还是",
+          "suī rán hěn lèi ， dàn shì wǒ hěn kuài lè",
+        ],
+        [
+          "快要 • Sắp xảy ra",
+          "Dùng 快要 + động từ + 了 khi sự việc sắp xảy ra.",
+          "我们/快要/下班/了",
+          "Chúng tôi sắp tan ca rồi",
+          "快要",
+          "的",
+          "比",
+          "wǒ men kuài yào xià bān le",
+        ],
+      ],
+      audioQ = [
+        [
+          "今天我不上班，明天上班。",
+          "我什么时候上班？",
+          "明天",
+          "今天",
+          "昨天",
+        ],
+        [
+          "姐姐在医院工作，她是医生。",
+          "姐姐做什么工作？",
+          "医生",
+          "老师",
+          "学生",
+        ],
+        ["我想喝茶，不想喝牛奶。", "我想喝什么？", "茶", "牛奶", "水"],
+        ["现在八点，九点上课。", "几点上课？", "九点", "八点", "七点"],
+        ["我家有爸爸、妈妈和我。", "我家有几口人？", "三口", "四口", "两口"],
+        [
+          "他买了五个苹果，给了我两个。",
+          "他给了我几个苹果？",
+          "两个",
+          "三个",
+          "五个",
+        ],
+        ["我的猫在椅子下面。", "猫在哪儿？", "椅子下面", "桌子上面", "门口"],
+        ["我坐地铁去公司。", "我怎么去公司？", "坐地铁", "走路", "坐飞机"],
+        [
+          "今天下雨了，我们在家看电影。",
+          "我们在哪儿看电影？",
+          "家里",
+          "电影院",
+          "学校",
+        ],
+        [
+          "妹妹喜欢唱歌，哥哥喜欢跳舞。",
+          "谁喜欢跳舞？",
+          "哥哥",
+          "妹妹",
+          "爸爸",
+        ],
+        ["我的书是十块钱，笔是三块钱。", "书多少钱？", "十块", "三块", "七块"],
+        [
+          "他上午学习汉语，下午打篮球。",
+          "他下午做什么？",
+          "打篮球",
+          "学习汉语",
+          "游泳",
+        ],
+        ["我姓王，叫王小白。", "我姓什么？", "王", "白", "小"],
+        [
+          "我家离学校很远，离商店很近。",
+          "哪儿离我家近？",
+          "商店",
+          "学校",
+          "机场",
+        ],
+        [
+          "我昨天买了一件红色的衣服。",
+          "衣服是什么颜色的？",
+          "红色",
+          "白色",
+          "黑色",
+        ],
+        ["我每天早上六点起床。", "我几点起床？", "六点", "七点", "八点"],
+        [
+          "这儿不能打电话，请出去。",
+          "这里不能做什么？",
+          "打电话",
+          "看书",
+          "听歌",
+        ],
+        ["妈妈的生日是五月三日。", "妈妈几月过生日？", "五月", "三月", "六月"],
+        ["我想买两张去中国的机票。", "我想买什么？", "机票", "门票", "火车票"],
+        ["小王比小李高。", "谁更高？", "小王", "小李", "不知道"],
+        [
+          "他生病了，今天不去学校。",
+          "他为什么不去学校？",
+          "生病了",
+          "去旅游了",
+          "今天是星期天",
+        ],
+        [
+          "爸爸正在做饭，妈妈在洗衣服。",
+          "爸爸在做什么？",
+          "做饭",
+          "洗衣服",
+          "睡觉",
+        ],
+        [
+          "我周一到周五上班，周六和周日休息。",
+          "我一周工作几天？",
+          "五天",
+          "两天",
+          "七天",
+        ],
+        [
+          "这家饭馆的面条很好吃，但是很贵。",
+          "这里的面条怎么样？",
+          "好吃但是贵",
+          "便宜又好吃",
+          "不好吃",
+        ],
+        [
+          "我已经看完这本书了，明天给你。",
+          "什么时候给你书？",
+          "明天",
+          "昨天",
+          "今天",
+        ],
+      ];
+    const series = (n) => Array.from({ length: n }, (_, i) => i),
+      group = (j) => series(20).map((i) => 20 * j + i);
+    function initH() {
+      d.h ??= {
+        seen: [],
+        errors: [],
+        won: [],
+        rules: [],
+        next: {},
+        j: 0,
+        i: 0,
+      };
+    }
+    initH();
+    const H = () => d.h,
+      pending = () =>
+        H().seen.filter(
+          (i) => H().next[i]?.[0] <= dateId() && !H().errors.includes(i),
+        );
+    function enroll(i, ok) {
+      let h = H();
+      if (ok) {
+        if (!h.seen.includes(i)) {
+          h.seen.push(i);
+          d.xp += 10;
+        }
+        h.errors = h.errors.filter((x) => x !== i);
+        let step = Math.min(4, (h.next[i]?.[1] ?? -1) + 1);
+        h.next[i] = [dateId() + [1, 3, 7, 14, 30][step], step];
+      } else {
+        if (!h.errors.includes(i)) h.errors.push(i);
+        delete h.next[i];
+      }
+      practice();
+      if (ok && !d.today.includes(150 + i)) {
+        d.today.push(150 + i);
+        if (d.today.length === 5) d.xp += 20;
+      }
+      save();
+    }
+    function hub(level = H().j < 15 ? 1 : 2) {
+      let h = H(),
+        a = level === 1 ? 0 : 15,
+        b = level === 1 ? 15 : 25,
+        n = h.seen.filter((i) => i >= 20 * a && i < 20 * b).length;
+      page(
+        `<div class=row><h1>Học HSK</h1><small>Đề cương 2026</small></div><div class=row>${[1, 2].map((l) => B("HSK " + l, "hub(" + l + ")", l === level ? "cta" : "")).join("")}</div><section><div class=row><b>${n}/${20 * (b - a)} mục đã nhớ</b><small>${h.seen.length}/500 tổng</small></div>${bar(n, 20 * (b - a))}<small>${level === 2 ? "Ôn cả 300 mục HSK 1 trước khi thi." : "Mỗi bài gồm 20 mục và một mẫu ngữ pháp."}</small></section><div class=row>${B("Ôn sai · " + h.errors.length, "drill(2)") + B("Đến hạn · " + pending().length, "drill(3)")}</div>${B("Luyện nghe · Đọc · Viết", "examMenu()", "cta")}<input type=search placeholder="Tìm chữ Hán, pinyin, nghĩa Việt…" oninput="lookup(this.value)" aria-label="Tra từ"><div id=matches></div><h2>Chọn bài</h2>` +
+          series(b - a)
+            .map((k) => {
+              let j = k + a;
+              return B(
+                "<span class=num>" +
+                  String(k + 1).padStart(2, "0") +
+                  "</span><span>" +
+                  rules[j][0] +
+                  "</span><small>" +
+                  (h.won.includes(j) ? "★ " : "") +
+                  group(j).filter((i) => h.seen.includes(i)).length +
+                  "/20</small>",
+                "lesson(" + j + ")",
+                "tile",
+              );
+            })
+            .join("") +
+          '<p>Tiêu đề là điểm ngữ pháp. Từ vựng đi theo thứ tự danh mục. Các bài giao tiếp cũ được tính riêng.</p><details><summary>Nguồn dữ liệu</summary><p>Danh mục và pinyin từ hsk3.1-syllabus 0.1.0 (leonsilicon). Nghĩa Việt và bài tập do Hanzi Ninja biên soạn. <a href="https://www.chinesetest.cn/HSK/2?lang=cn">Cấu trúc HSK 2</a></p></details>',
+        1,
+      );
+    }
+    function lookup(q) {
+      const norm = (s) =>
+        s
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f\s]/g, "")
+          .toLowerCase()
+          .replaceAll("đ", "d");
+      q = norm(q);
+      $("matches").innerHTML = q
+        ? lex
+            .map((w, i) =>
+              w.some((x) => norm(x).includes(q))
+                ? B(w.join(" · "), "hcard(" + i + ")")
+                : "",
+            )
+            .filter(Boolean)
+            .slice(0, 30)
+            .join("") || "<p>Không tìm thấy.</p>"
+        : "";
+    }
+    function lesson(j) {
+      let h = H();
+      if (h.j !== j) h.i = j * 20;
+      h.j = j;
+      let [title, note, s, v, ...rest] = rules[j];
+      page(
+        `<small>HSK ${j < 15 ? 1 : 2} · Bài ${(j % 15) + 1}</small><h1>${title}</h1><section><p>${note}</p><h2>${s.replaceAll("/", "")}</h2><small>${rest.at(-1)}</small><p>${v}</p>${B("▷ Nghe câu mẫu", "say(rules[" + j + "][2].replaceAll(\x27/\x27,\x27\x27))")}</section>` +
+          B(
+            "Học từ · " + (1 + (h.i % 20)) + "/20",
+            "hcard(" + h.i + ")",
+            "cta",
+          ) +
+          "<div class=row>" +
+          B("Kiểm tra từ", "drill(0)") +
+          B("Nghe từ", "drill(1)") +
+          "</div>" +
+          B("⚔  Đấu Boss · Đúng 5 trước khi sai 3", "drill(4)") +
+          B("Luyện ngữ pháp", "runExam(4)") +
+          B("← Danh sách bài", "hub()"),
+        1,
+      );
+    }
+    const context = {
+      32: "八点",
+      335: "点菜",
+      346: "过年",
+      350: "去过",
+      356: "花钱",
+      357: "红花",
+      331: "跑得快",
+      332: "高兴地笑",
+    };
+    function hcard(i) {
+      let h = H();
+      h.i = i;
+      h.j = Math.floor(i / 20);
+      let [z, p, v] = lex[i],
+        k = i % 20;
+      page(
+        `<div class=row><b>HSK ${i < 300 ? 1 : 2} · Bài ${(h.j % 15) + 1}</b><small>${k + 1}/20</small></div>${bar(k + 1, 20)}<section class=center><div class=han>${z}</div><div class=pin>${p}</div><h2>${v}</h2>${context[i] || ""}<div class=row>${B("▷ Nghe", "say(lex[" + i + "][0])") + B("Nghe chậm", "say(lex[" + i + "][0],.55)")}</div></section><div class=row>${B("← Trước", "hcard(" + (20 * h.j + ((k + 19) % 20)) + ")") + B("Sau →", "hcard(" + (20 * h.j + ((k + 1) % 20)) + ")")}</div>` +
+          B(
+            h.seen.includes(i) ? "✓ Đã học · Tiếp tục" : "Đã nhớ +10 XP",
+            "remember(" + i + ")",
+            "cta",
+          ) +
+          B("Luyện viết tay", "trace(" + i + ")") +
+          B("Về bài học", "lesson(" + h.j + ")"),
+        1,
+      );
+    }
+    function remember(i) {
+      if (!H().seen.includes(i) || H().errors.includes(i)) enroll(i, true);
+      if (i % 20 === 19) lesson(H().j);
+      else hcard(i + 1);
+    }
+    function trace(i, k = 0) {
+      let w = lex[i][0];
+      page(
+        "<h2>Viết theo mẫu · " +
+          w +
+          "</h2><p>Vẽ bằng tay trên ô. Tự đối chiếu với chữ mẫu.</p><div class=center>" +
+          [...w]
+            .map((c, n) => B(c, "trace(" + i + "," + n + ")", "mini"))
+            .join("") +
+          "<div class=paper><span id=model>" +
+          w[k] +
+          "</span><canvas width=640 height=640></canvas></div></div><div class=row>" +
+          B("Ẩn / hiện mẫu", "document.getElementById('model').hidden^=1") +
+          B("Viết lại", "trace(" + i + "," + k + ")") +
+          "</div>" +
+          B("Về thẻ từ", "hcard(" + i + ")"),
+        1,
+      );
+      let c = document.querySelector("canvas"),
+        g = c.getContext("2d");
+      g.lineWidth = 16;
+      g.lineCap = "round";
+      g.strokeStyle = "#113066";
+      function xy(e) {
+        let r = c.getBoundingClientRect();
+        return [
+          ((e.clientX - r.left) * 640) / r.width,
+          ((e.clientY - r.top) * 640) / r.height,
+        ];
+      }
+      c.onpointerdown = (e) => {
+        c.setPointerCapture(e.pointerId);
+        g.beginPath();
+        g.moveTo(...xy(e));
+      };
+      c.onpointermove = (e) => {
+        if (c.hasPointerCapture(e.pointerId)) {
+          g.lineTo(...xy(e));
+          g.stroke();
+        }
+      };
+    }
+    let drillState;
+    function drill(m) {
+      let a = m === 2 ? [...H().errors] : m === 3 ? pending() : group(H().j);
+      if (!a.length) {
+        $("alertMsg").textContent = "Chưa có từ cần ôn trong nhóm này.";
+        return;
+      }
+      drillState = {
+        m,
+        a: shuffle(a).slice(0, m === 3 ? 10 : 20),
+        k: 0,
+        r: 0,
+        f: 0,
+      };
+      dq();
+    }
+    function dq() {
+      let s = drillState,
+        i = s.a[s.k],
+        w = lex[i],
+        heard = s.m === 1;
+      let opts = [i],
+        key = (n) => lex[n][1].replaceAll(" ", "").split("/")[0];
+      for (let n of shuffle(group(Math.floor(i / 20))))
+        if (
+          opts.length < 4 &&
+          opts.every(
+            (x) =>
+              key(x) !== key(n) &&
+              lex[x][0] !== lex[n][0] &&
+              ![
+                [132, 133],
+                [138, 139],
+                [281, 282],
+                [243, 244],
+                [306, 305],
+                [54, 55],
+                [121, 120],
+                [195, 194],
+                [300, 3],
+                [230, 4],
+                [321, 295],
+                [225, 458],
+                [480, 481],
+                [498, 499],
+                [413, 414],
+                [486, 485],
+                [275, 276],
+                [199, 200, 201],
+                [205, 206],
+                [443, 20],
+                [293, 262],
+              ].some((g) => g.includes(n) && g.includes(x)),
+          )
+        )
+          opts.push(n);
+      s.lock = false;
+      page(
+        (s.m === 4
+          ? "<h2>" +
+            beasts[H().j % 10] +
+            " " +
+            bosses[H().j % 10] +
+            " · " +
+            (5 - s.r) +
+            " HP</h2>" +
+            bar(5 - s.r, 5) +
+            "Còn " +
+            (3 - s.f) +
+            " lượt sai"
+          : "<h2>Câu " + (s.k + 1) + " / " + s.a.length + "</h2>") +
+          "<section class=center>" +
+          (heard
+            ? "<p>Nghe rồi chọn nghĩa</p>"
+            : "<div class=han>" +
+              w[0] +
+              "</div><div class=pin>" +
+              w[1] +
+              "</div>") +
+          (context[i] ? "Ví dụ · " + context[i] : "") +
+          B("▷ Nghe", "say(lex[" + i + "][0])") +
+          "</section><div class=grid>" +
+          shuffle(opts)
+            .map((n) => B(lex[n][2], "da(" + n + ")", "opt h" + n))
+            .join("") +
+          "</div><div id=result></div>",
+        1,
+      );
+    }
+    function da(n) {
+      let s = drillState;
+      if (s.lock) return;
+      s.lock = true;
+      let i = s.a[s.k++],
+        ok = i === n;
+      if (ok) s.r++;
+      else {
+        s.f++;
+        document.querySelector(".h" + n).classList.add("bad");
+      }
+      document.querySelector(".h" + i).classList.add("good");
+      enroll(i, ok);
+      let win = s.m === 4 && s.r === 5,
+        end = win || (s.m === 4 && s.f === 3) || s.k === s.a.length;
+      if (win && !H().won.includes(H().j)) {
+        H().won.push(H().j);
+        d.xp += 50;
+        save();
+      }
+      $("result").innerHTML =
+        "<p>" +
+        (ok ? "Đúng" : "Đã lưu để ôn") +
+        " · " +
+        lex[i].join(" · ") +
+        "</p>" +
+        (end
+          ? "<b>" +
+            (win ? "★ Thắng Boss · " : "") +
+            "Đúng " +
+            s.r +
+            "/" +
+            s.k +
+            "</b>" +
+            B("Về lộ trình", "hub()", "cta")
+          : B("Câu tiếp", "dq()", "cta"));
+      $("result").scrollIntoView({ block: "nearest" });
+    }
+    const labels = [
+      "Tổng hợp · 60 câu",
+      "Nghe hiểu · 25 câu",
+      "Đọc và ngữ pháp · 25 câu",
+      "Viết · 10 câu",
+    ];
+    let exam;
+    function examMenu() {
+      page(
+        "<h1>Phòng luyện HSK 2</h1><p>Đề tự luyện tích lũy HSK 1–2. Cùng ngân hàng câu hỏi cho cả luyện riêng và tổng hợp. Không quy đổi điểm thi thật.</p>" +
+          labels
+            .map((l, k) => B(l, "runExam(" + k + ")", k ? "" : "cta"))
+            .join("") +
+          "<p>Thử làm trong 55 phút. Có thể nghe lại. Phần viết dùng ghép từ và bàn phím tiếng Trung. Thoát bài sẽ mất lượt đang làm.</p>" +
+          B("Về bài học", "hub()"),
+        1,
+      );
+    }
+    function runExam(m) {
+      let listen = shuffle(series(25)),
+        read = shuffle(series(25)),
+        write = shuffle(series(25));
+      let qs = listen
+        .map((i) => ({ t: 1, i }))
+        .concat(
+          read.map((i) => ({ t: 2, i })),
+          write.slice(0, 5).map((i) => ({ t: 3, i })),
+          shuffle(
+            [
+              2, 5, 7, 9, 10, 14, 16, 18, 19, 24, 27, 32, 40, 46, 48, 49, 53,
+              58, 60, 71, 75, 90, 93, 94, 107, 111, 127, 128, 153, 159, 162,
+              163, 167, 179, 181, 189, 191, 197, 214, 220, 224, 242, 250, 254,
+              267, 268, 294, 295, 296, 302, 309, 320, 356, 378, 399, 415, 432,
+              444, 448, 482, 496,
+            ].filter((i) => lex[i][0].length === 1 && i !== 356),
+          )
+            .slice(0, 5)
+            .map((i) => ({ t: 4, i })),
+        );
+      exam = {
+        m,
+        qs:
+          m === 4
+            ? [{ t: 2, i: H().j }]
+            : qs.filter((q) => !m || Math.min(q.t, 3) === m),
+        k: 0,
+        rows: [],
+        start: Date.now(),
+      };
+      eq();
+    }
+    function eq() {
+      let x = exam,
+        { i, t } = x.qs[x.k],
+        r = rules[i],
+        a = audioQ[i],
+        q = "",
+        items = [];
+      if (t === 1) {
+        q =
+          B("▷ Nghe đoạn nói", "say(audioQ[" + i + "][0])", "cta") +
+          B("Nghe chậm", "say(audioQ[" + i + "][0],.58)") +
+          "<h2>" +
+          a[1] +
+          "</h2>";
+        items = a.slice(2);
+        x.solution = a[2];
+        x.help = a[0] + " " + a[1];
+      }
+      if (t === 2) {
+        let z = r[2].replaceAll("/", "");
+        q = "<h2>" + z.replace(r[4], " ____ ") + "</h2><p>" + r[3] + "</p>";
+        items = r.slice(4, 7);
+        x.solution = r[4];
+        x.help = z + " · " + r[1];
+      }
+      if (t === 3) {
+        x.parts = r[2].replace(/[，？]/g, "").split("/");
+        x.solution = x.parts.join("");
+        x.help = r[3];
+        x.chosen = [];
+        q =
+          "<p>Ghép theo mẫu đã học · " +
+          r[3] +
+          "</p><div class=tray id=assembled></div><div id=bank></div>" +
+          B(
+            "Kiểm tra",
+            "submitExam(exam.chosen.map(n=>exam.parts[n]).join(\x27\x27))",
+            "cta",
+          );
+      }
+      if (t === 4) {
+        x.solution = lex[i][0];
+        x.help = lex[i].slice(1).join(" · ");
+        q =
+          "<h2>" +
+          x.help +
+          '</h2><p>Gõ một chữ Hán giản thể.</p><input id=typing autocomplete=off placeholder="Chữ Hán">' +
+          B(
+            "Kiểm tra",
+            "submitExam(document.getElementById('typing').value.trim())",
+            "cta",
+          );
+      }
+      x.lock = false;
+      x.items = items;
+      page(
+        "<small>" +
+          ["", "Nghe", "Đọc", "Viết", "Viết"][t] +
+          " · " +
+          (x.k + 1) +
+          "/" +
+          x.qs.length +
+          "</small>" +
+          bar(x.k, x.qs.length) +
+          "<section>" +
+          q +
+          (items.length ? shuffle(series(items.length)) : [])
+            .map((j) => B(items[j], "submitExam(exam.items[" + j + "])"))
+            .join("") +
+          "</section><div id=result></div>",
+        1,
+      );
+      if (t === 3) {
+        x.order = shuffle(series(x.parts.length));
+        if (x.order.every((v, j) => j === v)) x.order.reverse();
+        assemble();
+      }
+    }
+    function assemble(n) {
+      let x = exam;
+      if (x.lock) return;
+      if (n !== undefined) {
+        if (x.chosen.includes(n)) x.chosen = x.chosen.filter((v) => v !== n);
+        else x.chosen.push(n);
+      }
+      let make = (a) =>
+        a.map((j) => B(x.parts[j], "assemble(" + j + ")", "mini")).join("");
+      $("assembled").innerHTML = make(x.chosen);
+      $("bank").innerHTML = make(x.order.filter((j) => !x.chosen.includes(j)));
+    }
+    function submitExam(s) {
+      let x = exam;
+      if (x.lock) return;
+      x.lock = true;
+      let ok = s === x.solution;
+      let { t, i } = x.qs[x.k++];
+      x.rows.push({ ok, t, help: x.help, solution: x.solution });
+      if (ok) {
+        practice();
+        if (t === 2 && !H().rules.includes(i)) {
+          H().rules.push(i);
+          d.xp += 15;
+        }
+        save();
+      }
+      $("result").innerHTML =
+        "<b>" +
+        (ok ? "✓ Chính xác" : "Đáp án mẫu · " + x.solution) +
+        "</b><p>" +
+        x.help +
+        "</p>" +
+        B(
+          x.k === x.qs.length ? "Kết quả" : "Tiếp theo",
+          x.k === x.qs.length ? "report()" : "eq()",
+          "cta",
+        );
+      $("result").scrollIntoView({ block: "nearest" });
+    }
+    function report() {
+      let x = exam,
+        miss = x.rows.filter((r) => !r.ok);
+      page(
+        "<h1>Đúng " +
+          (x.k - miss.length) +
+          "/" +
+          x.k +
+          " câu</h1><p>Thời gian · " +
+          Math.floor((Date.now() - x.start) / 60000) +
+          " phút " +
+          Math.floor(((Date.now() - x.start) / 1000) % 60) +
+          " giây</p>" +
+          [1, 2, 3]
+            .map((t) => {
+              let a = x.rows.filter((r) => Math.min(r.t, 3) === t);
+              return a.length
+                ? "<section>" +
+                    labels[t].split(" ·")[0] +
+                    " · " +
+                    a.filter((r) => r.ok).length +
+                    "/" +
+                    a.length +
+                    "</section>"
+                : "";
+            })
+            .join("") +
+          B("Về bài học", "lesson(H().j)", "cta") +
+          B("Luyện tiếp", "examMenu()") +
+          miss
+            .map(
+              (r) =>
+                "<p>" + r.help + "<br><strong>" + r.solution + "</strong></p>",
+            )
+            .join(""),
+        1,
+      );
+    }
+    function validH(h, valid) {
+      return (
+        valid(h.j, 25) &&
+        valid(h.i, 500) &&
+        Math.floor(h.i / 20) === h.j &&
+        ["seen", "errors", "won", "rules"].every(
+          (k) =>
+            Array.isArray(h[k]) &&
+            h[k].every((n) =>
+              valid(n, ["won", "rules"].includes(k) ? 25 : 500),
+            ),
+        ) &&
+        h.next &&
+        typeof h.next === "object" &&
+        Object.entries(h.next).every(
+          ([k, v]) =>
+            valid(+k, 500) &&
+            Array.isArray(v) &&
+            valid(v[0], 100000) &&
+            valid(v[1], 5),
+        )
+      );
+    }
+
+    home();
+    if ("serviceWorker" in navigator)
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+  </script>
+</html>
